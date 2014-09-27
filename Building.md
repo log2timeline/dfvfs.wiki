@@ -1,0 +1,202 @@
+# Instroduction
+The dfVFS source code build using [Python distutils](http://docs.python.org/distutils/), which support building a MSI and RPM.
+
+Or directly packaged with different package managers:
+* Using Debian package tools (DEB)
+* Using Mac OS X package tools (PKG)
+
+# Dependencies
+dfVFS depends on various other project to provide format support. These currently are:
+* Python 2.7 with built-in zlib, bzip2, tar support.
+* [six](https://pypi.python.org/pypi/six/)
+* [construct](http://construct.readthedocs.org/en/latest/)
+* [protobuf](https://code.google.com/p/protobuf/), used for serialization
+* [The SleuthKit](http://www.sleuthkit.org/sleuthkit/index.php)
+* [pytsk](https://code.google.com/p/pytsk)
+* [libbde](https://code.google.com/p/libbde)
+* [libewf](https://code.google.com/p/libewf)
+* [libqcow](https://code.google.com/p/libqcow)
+* [libsmdev](https://code.google.com/p/libsmdev)
+* [libsmraw](https://code.google.com/p/libsmraw)
+* [libvhdi](https://code.google.com/p/libvhdi)
+* [libvmdk](https://code.google.com/p/libvmdk)
+* [libvshadow](https://code.google.com/p/libvshadow)
+
+The check dependencies utility scripts provides an easy means to check if all dependencies are available.
+```
+python utils/check_dependencies.py
+```
+
+```
+Checking availability and versions of dfVFS dependencies.
+[OK]		six version: 1.2.0
+[OK]		construct version: 2.5.1
+[OK]		google.protobuf
+[OK]		SleuthKit version: 4.1.3
+[OK]		pytsk3 version: 20140217
+[OK]		libbde (pybde) version: 20140531
+[INFO]		libewf (pyewf) version: 20140228 installed, version: 20140227 available.
+[INFO]		libqcow (pyqcow) version: 20131204 installed, version: 20140317 available.
+[OK]		libsmdev (pysmdev) version: 20140323
+[OK]		libsmraw (pysraw) version: 20140621
+[INFO]		libvhdi (pyvhdi) version: 20131210 installed, version: 20140317 available.
+[OK]		libvmdk (pyvmdk) version: 20140421
+[OK]		libvshadow (pyvshadow) version: 20131209
+```
+
+Check if [plaso's downloads](https://googledrive.com/host/0B30H7z4S52FleW5vUHBnblJfcjg/3rd%20party/) already provide a pre-built version of the dependency. If not try your luck with the build instructions mentioned in the following sections.
+
+## six
+See [plaso's build instructions](https://sites.google.com/a/kiddaland.net/plaso/developer/building-the-tool/) on how to build and install six.
+
+## construct
+See [plaso's build instructions](https://sites.google.com/a/kiddaland.net/plaso/developer/building-the-tool/) on how to build and install construct.
+
+## protobuf
+See [plaso's build instructions](https://sites.google.com/a/kiddaland.net/plaso/developer/building-the-tool/) on how to build and install libprotobuf and Python-bindings.
+
+## SleuthKit
+The SleuthKit will be build for use in pytsk.
+
+See: [pytsk: Building the SleuthKit from source](https://code.google.com/p/pytsk/wiki/BuildingSleuthKit)
+
+## pytsk
+See: [pytsk: Building](https://code.google.com/p/pytsk/wiki/Building)
+
+## libbde
+See: [libbde: Building](https://code.google.com/p/libbde/wiki/Building)
+
+## libewf
+See: [libewf: Building](https://code.google.com/p/libewf/wiki/Building)
+
+## libqcow
+See: [libqcow: Building](https://code.google.com/p/libqcow/wiki/Building)
+
+## libsmdev
+See: [libsmdev: Building](https://code.google.com/p/libsmdev/wiki/Building)
+
+## libsmraw
+See: [libsmraw: Building](https://code.google.com/p/libsmraw/wiki/Building)
+
+## libvhdi
+See: [libvhdi: Building](https://code.google.com/p/libvhdi/wiki/Building)
+
+## libvmdk
+See: [libvmdk: Building](https://code.google.com/p/libvmdk/wiki/Building)
+
+## libvshadow
+See: [libvshadow: Building](https://code.google.com/p/libvshadow/wiki/Building)
+
+# Building
+dfVFS uses [Python distutils](http://docs.python.org/distutils/).
+
+You can obtain dfvfs by checking the source out of git repository:
+```
+git clone https://code.google.com/p/dfvfs/
+```
+
+If you're running git on Windows make sure you have autocrlf turned off otherwise the tests using the test text files will fail.
+```
+git config --global core.autocrlf false
+```
+
+To build dfVFS run:
+```
+python setup.py build
+```
+
+To install run:
+```
+sudo python setup.py install
+```
+
+On Windows sudo is not available so run the command without it but make sure you can write to the Python site-packages (or equivalent) directory. On Windows it might be easier to build and install a MSI package.
+
+## Building a distributable source package
+To build a distributable source package run:
+```
+python setup.py sdist
+```
+
+This will create a msi file in the dist sub directory, e.g.
+```
+dist/dfvfs-20140102.tar.gz
+```
+
+## Building a MSI package
+To build a msi package run:
+```
+python setup.py bdist_msi
+```
+
+This will create a msi file in the dist sub directory, e.g.
+```
+dist\dfvfs-20140102.1.win32-py2.7.msi
+```
+
+## Building a RPM package
+To build a rpm package run:
+```
+python setup.py bdist_rpm
+```
+
+This will create a rpm file in the dist sub directory, e.g.
+```
+dist/dfvfs-20140102-1.noarch.rpm
+```
+
+To install run:
+```
+sudo rpm -ivh dist/dfvfs-20140102-1.noarch.rpm
+```
+
+# Using Debian package tools (DEB)
+Distutils has no build-in support for building dpkg (deb) packages.
+
+To build a dpkg package run:
+```
+cd dfvfs
+cp -rf config/dpkg/ debian
+dpkg-buildpackage -rfakeroot
+cd ..
+```
+
+This will create a deb file in the current directory, e.g.
+```
+python-dfvfs_20140102-1_all.deb
+```
+
+To install run:
+```
+sudo dpkg -i python-dfvfs_20140102-1_all.deb
+```
+
+# Using Mac OS X package tools (PKG)
+pkgbuild can be used to create a Mac OS X package.
+
+The following instructions show how to build dfvfs.pkg and dfvfs.dmg from the command line.
+
+First build dfvfs:
+```
+/usr/bin/python setup.py build
+```
+
+Next install the build files
+```
+/usr/bin/python setup.py install --root $PWD/tmp
+```
+
+If you are planning to distribute dfvfs.pkg make sure it contains a copy of the APL license:
+```
+find $PWD/tmp -type d -name \*.egg-info -exec cp LICENSE.TXT {} \;
+```
+
+To create the package (directory):
+```
+pkgbuild --root $PWD/tmp --identifier com.google.code.p.dfvfs --version <version> --ownership recommended ../dfvfs-<version>.pkg
+```
+
+To create a distributable disk image:
+```
+hdiutil create ../dfvfs-<version>.dmg -srcfolder ../dfvfs-<version>.pkg -fs HFS+
+```
