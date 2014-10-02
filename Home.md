@@ -2,9 +2,13 @@ dfVFS, or Digital Forensics Virtual File System, provides read-only access to fi
 
 dfVFS originates from the [Plaso project](https://github.com/log2timeline/plaso) and is also based on ideas from the [GRR project](https://github.com/google/grr). It was largely rewritten and made into a stand-alone project to provide more flexibility and allow other projects to make use of the VFS functionality. dfVFS originally was named PyVFS, but that name conflicted with another project.
 
-dfVFS is currently implemented as a Python module. A packaged version can be found [here](https://googledrive.com/host/0B3fBvzttpiiSZTI3MWV6di1fRDg/).
+dfVFS is currently implemented as a Python module. A packaged version can be found on the [Downloads](https://googledrive.com/host/0B3fBvzttpiiSZTI3MWV6di1fRDg/) page.
 
 **Note that is project is a continuous work in progress.**
+
+For more information see:
+* [How to build from source](https://github.com/log2timeline/dfvfs/wiki/Building)
+* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSZTI3MWV6di1fRDg/)
 
 ### Storage media types
 Supported:
