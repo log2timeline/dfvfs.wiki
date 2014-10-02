@@ -12,12 +12,12 @@ For more information see:
 
 ### Storage media types
 Supported:
-* EWF (EWF-E01, EWF-Ex01, EWF-S01) (Requires: libewf/pyewf)
-* QCOW version 1, 2 (Requires: libqcow/pyqcow)
-* Storage Media device (Requires: libsmdev/pysmdev)
-* (split) Storage Media RAW (Requires: libsmraw/pysmraw)
-* VHD (Requires: libvhdi/pyvhdi)
-* VMDK (Requires: libvmdk/pyvmdk)
+* EWF (EWF-E01, EWF-Ex01, EWF-S01) (Requires: [libewf/pyewf](https://github.com/libyal/libewf))
+* QCOW version 1, 2 (Requires: [libqcow/pyqcow](https://github.com/libyal/libqcow))
+* Storage Media device (Requires: [libsmdev/pysmdev](https://github.com/libyal/libsmdev))
+* (split) Storage Media RAW (Requires: [libsmraw/pysmraw](https://github.com/libyal/libsmraw))
+* VHD (Requires: [libvhdi/pyvhdi](https://github.com/libyal/libvhdi))
+* VMDK (Requires: [libvmdk/pyvmdk](https://github.com/libyal/libvmdk))
 
 **Note that at the moment differential images are not supported.**
 
