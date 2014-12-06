@@ -23,26 +23,26 @@ Supported:
 
 ### Volume systems
 Supported:
-* APM (Requires: libtsk/pytsk3)
-* BitLocker (BDE) (Requires: libbde/pybde)
-* GPT (Requires: libtsk/pytsk3)
-* MBR (Requires: libtsk/pytsk3)
-* VSS (Requires: libvshadow/pyvshadow)
+* APM (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
+* BitLocker (BDE) (Requires: [libbde/pybde](https://github.com/libyal/libbde))
+* GPT (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
+* MBR (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
+* VSS (Requires: [libvshadow/pyvshadow](https://github.com/libyal/libvshadow))
 
 Planned:
-* FileVault2 (CoreStorage) (Requires: libfvde/pyfvde)
+* FileVault2 (CoreStorage) (Requires: [libfvde/pyfvde](https://github.com/libyal/libfvde))
 * LDM
-* LUKS (Requires: libluksde/pyluksde)
-* Linux LVM version 1, 2 (Requires: libvslvm/pyvslvm)
+* LUKS (Requires: [libluksde/pyluksde](https://github.com/libyal/libluksde))
+* Linux LVM version 1, 2 (Requires: [libvslvm/pyvslvm](https://github.com/libyal/libvslvm))
 * Software Raid
 
 ### File systems
 Supported file systems:
-* ext version 2, 3, 4 (Requires: libtsk/pytsk3)
-* FAT (Requires: libtsk/pytsk3)
-* HFS, HFS+, HFSX (Requires: libtsk/pytsk3)
-* NTFS version 3 (Requires: libtsk/pytsk3)
-* UFS version 1, 2 (Requires: libtsk/pytsk3)
+* ext version 2, 3, 4 (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
+* FAT (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
+* HFS, HFS+, HFSX (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
+* NTFS version 3 (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
+* UFS version 1, 2 (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
 
 **TODO add more detail here regarding FAT and other supported FS**
 
@@ -58,7 +58,7 @@ Supported:
 * zip
 
 Planned:
-* EWF-L01 and EWF-Lx01 (Requires: libewf/pyewf)
+* EWF-L01 and EWF-Lx01 (Requires: [libewf/pyewf](https://github.com/libyal/libewf))
 
 ### Features
 Planned:
