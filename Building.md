@@ -12,15 +12,15 @@ dfVFS depends on various other project to provide format support. These currentl
 * [construct](http://construct.readthedocs.org/en/latest/)
 * [protobuf](https://code.google.com/p/protobuf/), used for serialization
 * [The SleuthKit](http://www.sleuthkit.org/sleuthkit/index.php)
-* [pytsk](https://code.google.com/p/pytsk)
-* [libbde](https://code.google.com/p/libbde)
-* [libewf](https://code.google.com/p/libewf)
-* [libqcow](https://code.google.com/p/libqcow)
-* [libsmdev](https://code.google.com/p/libsmdev)
-* [libsmraw](https://code.google.com/p/libsmraw)
-* [libvhdi](https://code.google.com/p/libvhdi)
-* [libvmdk](https://code.google.com/p/libvmdk)
-* [libvshadow](https://code.google.com/p/libvshadow)
+* [pytsk](https://github.com/py4n6/pytsk)
+* [libbde](https://github.com/libyal/libbde)
+* [libewf](https://github.com/libyal/libewf)
+* [libqcow](https://github.com/libyal/libqcow)
+* [libsmdev](https://github.com/libyal/libsmdev)
+* [libsmraw](https://github.com/libyal/libsmraw)
+* [libvhdi](https://github.com/libyal/libvhdi)
+* [libvmdk](https://github.com/libyal/libvmdk)
+* [libvshadow](https://github.com/libyal/libvshadow)
 
 The check dependencies utility scripts provides an easy means to check if all dependencies are available.
 ```
