@@ -23,10 +23,10 @@ Supported:
 
 ### Volume systems
 Supported:
-* APM (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
+* APM (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 * BitLocker (BDE) (Requires: [libbde/pybde](https://github.com/libyal/libbde))
-* GPT (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
-* MBR (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
+* GPT (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
+* MBR (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 * VSS (Requires: [libvshadow/pyvshadow](https://github.com/libyal/libvshadow))
 
 Planned:
@@ -38,11 +38,11 @@ Planned:
 
 ### File systems
 Supported file systems:
-* ext version 2, 3, 4 (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
-* FAT (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
-* HFS, HFS+, HFSX (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
-* NTFS version 3 (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
-* UFS version 1, 2 (Requires: [libtsk/pytsk3](https://github.com/sleuthkit/sleuthkit/))
+* ext version 2, 3, 4 (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
+* FAT (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
+* HFS, HFS+, HFSX (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
+* NTFS version 3 (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
+* UFS version 1, 2 (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 
 **TODO add more detail here regarding FAT and other supported FS**
 
