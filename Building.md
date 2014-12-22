@@ -58,41 +58,41 @@ See [plaso's build instructions](https://sites.google.com/a/kiddaland.net/plaso/
 ## SleuthKit
 The SleuthKit will be build for use in pytsk.
 
-See: [pytsk: Building the SleuthKit from source](https://code.google.com/p/pytsk/wiki/BuildingSleuthKit)
+See: [pytsk: Building the SleuthKit from source](https://github.com/py4n6/pytsk/wiki/Building-SleuthKit)
 
 ## pytsk
-See: [pytsk: Building](https://code.google.com/p/pytsk/wiki/Building)
+See: [pytsk: Building](https://github.com/py4n6/pytsk/wiki/Building)
 
 ## libbde
-See: [libbde: Building](https://code.google.com/p/libbde/wiki/Building)
+See: [libbde: Building](https://github.com/libyal/libbde/wiki/Building)
 
 ## libewf
-See: [libewf: Building](https://code.google.com/p/libewf/wiki/Building)
+See: [libewf: Building](https://github.com/libyal/libewf/wiki/Building)
 
 ## libqcow
-See: [libqcow: Building](https://code.google.com/p/libqcow/wiki/Building)
+See: [libqcow: Building](https://github.com/libyal/libqcow/wiki/Building)
 
 ## libsmdev
-See: [libsmdev: Building](https://code.google.com/p/libsmdev/wiki/Building)
+See: [libsmdev: Building](https://github.com/libyal/libsmdev/wiki/Building)
 
 ## libsmraw
-See: [libsmraw: Building](https://code.google.com/p/libsmraw/wiki/Building)
+See: [libsmraw: Building](https://github.com/libyal/libsmraw/wiki/Building)
 
 ## libvhdi
-See: [libvhdi: Building](https://code.google.com/p/libvhdi/wiki/Building)
+See: [libvhdi: Building](https://github.com/libyal/libvhdi/wiki/Building)
 
 ## libvmdk
-See: [libvmdk: Building](https://code.google.com/p/libvmdk/wiki/Building)
+See: [libvmdk: Building](https://github.com/libyal/libvmdk/wiki/Building)
 
 ## libvshadow
-See: [libvshadow: Building](https://code.google.com/p/libvshadow/wiki/Building)
+See: [libvshadow: Building](https://github.com/libyal/libvshadow/wiki/Building)
 
 # Building
 dfVFS uses [Python distutils](http://docs.python.org/distutils/).
 
 You can obtain dfvfs by checking the source out of git repository:
 ```
-git clone https://code.google.com/p/dfvfs/
+git clone https://github.com/log2timeline/dfvfs.git
 ```
 
 If you're running git on Windows make sure you have autocrlf turned off otherwise the tests using the test text files will fail.
