@@ -16,6 +16,7 @@ dfVFS depends on various other project to provide format support. These currentl
 * [libbde](https://github.com/libyal/libbde)
 * [libewf](https://github.com/libyal/libewf)
 * [libqcow](https://github.com/libyal/libqcow)
+* [libsigscan](https://github.com/libyal/libsigscan)
 * [libsmdev](https://github.com/libyal/libsmdev)
 * [libsmraw](https://github.com/libyal/libsmraw)
 * [libvhdi](https://github.com/libyal/libvhdi)
@@ -37,6 +38,7 @@ Checking availability and versions of dfVFS dependencies.
 [OK]		libbde (pybde) version: 20140531
 [INFO]		libewf (pyewf) version: 20140228 installed, version: 20140227 available.
 [INFO]		libqcow (pyqcow) version: 20131204 installed, version: 20140317 available.
+[OK]		libsigscan (pysigscan) version: 2015012
 [OK]		libsmdev (pysmdev) version: 20140323
 [OK]		libsmraw (pysraw) version: 20140621
 [INFO]		libvhdi (pyvhdi) version: 20131210 installed, version: 20140317 available.
@@ -71,6 +73,9 @@ See: [libewf: Building](https://github.com/libyal/libewf/wiki/Building)
 
 ## libqcow
 See: [libqcow: Building](https://github.com/libyal/libqcow/wiki/Building)
+
+## libsigscan
+See: [libsigscan: Building](https://github.com/libyal/libsigscan/wiki/Building)
 
 ## libsmdev
 See: [libsmdev: Building](https://github.com/libyal/libsmdev/wiki/Building)
