@@ -11,6 +11,7 @@ In your code use the type indicator as defined by dfVFS and not its value, in ca
 | TYPE_INDICATOR_BDE | The BDE volume system type |
 | TYPE_INDICATOR_COMPRESSED_STREAM | The compressed stream type |
 | TYPE_INDICATOR_DATA_RANGE | The data range type |
+| TYPE_INDICATOR_ENCODED_STREAM | The encoded stream type |
 | TYPE_INDICATOR_EWF | The EWF storage media image type |
 | TYPE_INDICATOR_FAKE | The fake file system type |
 | TYPE_INDICATOR_GZIP | The gzip file type |
@@ -53,6 +54,15 @@ The data range type (TYPE_INDICATOR_DATA_RANGE) is an internal type that defines
 | --- | --- |
 | range_offset | The offset, in bytes, relative to the start of the parent file entry, where the data range starts |
 | range_size | The size, in bytes, of the data range |
+| parent | The parent path specification |
+
+
+## The encoded stream type
+The encoded stream type (TYPE_INDICATOR_ENCODED_STREAM) is an internal type that defines the following addressing attributes:
+
+| **Attribute name** | **Description** |
+| --- | --- |
+| encoding_method | The method used to encode the stream |
 | parent | The parent path specification |
 
 ## The EWF storage media image type
