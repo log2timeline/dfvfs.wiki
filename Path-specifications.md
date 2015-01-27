@@ -191,6 +191,6 @@ The ZIP type (TYPE_INDICATOR_ZIP) is a type that addresses files stored within t
 
 # Terminology
 
-## System level path specification
+## System-level path specification
 
-A "system level path specification" is a path specification that can be resolved by the system; typically TYPE_INDICATOR_OS or equivalent.
+A "system-level path specification" is a path specification that can be resolved by the operating system; typically TYPE_INDICATOR_OS or equivalent.
