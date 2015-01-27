@@ -188,3 +188,7 @@ The ZIP type (TYPE_INDICATOR_ZIP) is a type that addresses files stored within t
 | --- | --- |
 | location | The location of the file entry within the zip archive |
 | parent | The parent path specification |
+
+# Terminology
+
+A "system level path specification" is a path specification that can be resolved by the system; typically TYPE_INDICATOR_OS or equivalent.
