@@ -108,7 +108,7 @@ The OS type (TYPE_INDICATOR_OS) is a type that addresses files stored within an 
 | parent | The parent path specification, must be None |
 
 ## The QCOW storage media image type
-The QCOW type (TYPE_INDICATOR_QCOW) is a type that addresses storage media images stored within the [QCOW image format](http://www.forensicswiki.org/wiki/QCOW_Image_Format), version 1 and 2.
+The QCOW type (TYPE_INDICATOR_QCOW) is a type that addresses storage media images stored within the [QCOW image format](http://www.forensicswiki.org/wiki/QCOW_Image_Format), version 1, 2 and 3.
 
 | **Attribute name** | **Description** |
 | --- | --- |
