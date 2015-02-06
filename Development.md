@@ -1,5 +1,6 @@
 # Introduction
 This page is intended to give you an introduction into developing Python code using dfvfs.
+
 * First a step-by-step example is provided to create a recursive file hashing script that should work on both a directory or an image file. 
 * At bottom are some common troubleshooting tips that others have run into before you.
 
@@ -10,6 +11,7 @@ In this example we create a recursive file hashing script that can be pointed a 
 
 ## Initial boiler plate
 First let's start with the initial boiler plate:
+
 * the shebang
 * the encoding of the source file
 * a description of what the script is supposed to do
@@ -70,6 +72,7 @@ import argparse
 ```
 
 And to the Main function add code that sets:
+
 * the program description
 * a program argument named source
 
@@ -102,6 +105,7 @@ import logging
 ```
 
 And to the Main function add code that sets:
+
 * the logging configuration
 
 ```
@@ -171,6 +175,7 @@ Next we would like to know if source path points to a file or a directory and ba
 If we are dealing with directory we only need to convert the operation system-based path into a dfVFS path specification. dfVFS comes with a path specification [factory class](http://en.wikipedia.org/wiki/Factory_method_pattern) that hides most of the dfVFS internals necessary to create path specifications.
 
 To create the path specification you will need to:
+
 * tell the factory which type of path specification you want to create by passing a **type indicator**;
 * pass the required **[Path specification addressing attributes](https://github.com/log2timeline/dfvfs/wiki/Path-specifications)**, e.g. for path specification type OS (operating system) this is a location addressing attribute.
 
@@ -181,6 +186,7 @@ from dfvfs.path import factory as path_spec_factory
 ```
 
 And add code that:
+
 * uses the dfVFS path specification factory to create a new operating system path specification.
 
 ```
@@ -190,6 +196,7 @@ And add code that:
 ```
 
 Handling a file-based source is a bit more complex. For this we need to:
+
 * determine if the file is a supported store media image type;
 * determine if the store media image contains a volume system, e.g. a MBR-based partition table;
 * determine the location of volumes within the store media image;
@@ -206,6 +213,7 @@ from dfvfs.lib import raw
 ```
 
 And add code that:
+
 * uses the dfVFS path specification factory to create a new operating system path specification;
 * uses the dfVFS format analyzer to look for supported storage media types;
 
@@ -286,11 +294,13 @@ Note that the dfVFS analyzer can return more than one type indicator. The idea b
 
 ### Handling volume systems
 Handling volume systems can be complex since we have to deal with various scenarios:
+
 * a volume systems can contained within another volume system, e.g. a Volume Shadow Snapshot (VSS) volume within an MBR partitioned hard disk;
 * a volume (system) can be encrypted, e.g. BitLocker (BDE);
 * a volume system can be made up out of multiple other volumes, e.g. an Linux LVM spanning multiple MBR partitioned hard disks.
 
 To find the upper level volume system we add several class methods to the RecursiveHasher class, namely:
+
 * ``` _GetNextLevelTSKPartionVolumeSystemPathSpec; ``` which determines the next level from a SleuthKit supported partitioning (volume) system;
 * ``` _GetNextLevelVshadowVolumeSystemPathSpec; ``` which determines the next level from a Volume Shadow Snapshot (VSS) volume system;
 * ``` _GetUpperLevelVolumeSystemPathSpec; ``` which will determine the path specification of the upper level volume system.
@@ -343,6 +353,7 @@ Add a class method to determine the path specification of the upper level volume
 ```
 
 In the ``` _GetNextLevelTSKPartionVolumeSystemPathSpec ``` method the dfVFS SleuthKit volume system is used to determine the available partitions. The function:
+
 * raises an exception if no available partitions were found, because this means the SleuthKit found a supported partitioning system but it does not contain usable partitions and manual inspection might be required;
 * returns a path specification if one available partition was found;
 * ask the user to which partition should be processed if more than one available partition was found.
@@ -462,11 +473,13 @@ by a call to ``` _GetUpperLevelVolumeSystemPathSpec ```:
 
 ### The method to recursively calculate message digest hashes
 To recursively calculate message digest hashes we add several class methods to the RecursiveHasher class, namely:
+
 * ``` CalculateHashes; ``` which will take the base path specification and recursively calculate message digest hashes;
 * ``` _CalculateHashesFileEntry; ``` which will take a dfVFS file entry object and recursively calculate message digest hashes;
 * ``` _CalculateHashFileEntry; ``` which will take a dfVFS file entry object and calculates a MD5 (message digest) hash of the corresponding file data.
 
 In the ``` CalculateHashes ``` method the dfVFS resolver is used to resolve a path specification into a file system and file entry object.
+
 * The file system object is used in ``` _CalculateHashesFileEntry ``` method to join path segments to create a represent-able version of the operating system path or path within the image.
 * The file entry object is used to recurs through the file entry hierarchy.
 
@@ -800,4 +813,5 @@ PathSpec does not allow you to pass unused keyword argument. If you get this err
 
 # More information
 Other code that implements dfVFS that can be used as an example:
+
 * [winevt-kb: message_strings.py](https://github.com/libyal/winevt-kb/blob/master/extract.py)
