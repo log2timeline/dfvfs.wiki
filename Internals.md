@@ -2,6 +2,7 @@
 dfVFS was developed to provide a generic means for [Plaso](https://github.com/log2timeline/plaso) to access files via the operating system and those contained in storage media image formats.
 
 In dfVFS terminology:
+
 * a file is a data stream container, which does not necessarily need to be a file within a file system but can also be e.g. a Windows Registry value;
 * a file entry encapsulates the directory metadata related to files and directories or equivalent structures.
 * a file system encapsulates the hierarchy of file entries within a single volume.
@@ -9,6 +10,7 @@ In dfVFS terminology:
 * a volume system encapsulates one or more volumes. 
 
 dfVFS separates the concerns relating:
+
 * addressing of files, e.g. path, with type specific path specification;
 * file-based Input/Output (IO), with type specific basic file-like objects;
 * traversing file entries and metadata, with type specific virtual file system and/or file entry;
@@ -99,6 +101,7 @@ class MyPathSpec(path_spec.PathSpec):
 ```
 
 A path specification class largely consists of:
+
 * an object initialization method (``` __init__ ```) that sets the class attributes;
 * a ``` comparable ``` property that returns a comparable string form of the path specification.
 
@@ -152,6 +155,7 @@ class MyFileSystem(file_system.FileSystem):
 ```
 
 A file system class largely consists of:
+
 * A class constant to define the path (segment) separator used by the file system (``` PATH_SEPARATOR ```);
 * A method to determine if a file entry for a specific path specification exists (``` FileEntryExistsByPathSpec ```);
 * A method to retrieve if a file entry for a specific path specification (``` GetFileEntryByPathSpec ```);
@@ -182,9 +186,11 @@ class MyFileEntry(file_entry.FileEntry):
 ```
 
 A directory class largely consists of:
+
 * A protected method to generate path specification of directory entries for a specific directory path specification (``` _EntriesGenerator ```).
 
 A file entry class largely consists of:
+
 * (``` _GetDirectory ```);
 * (``` _GetStat ```);
 * a ``` name ``` property that ...
@@ -215,6 +221,7 @@ class MyFile(file_io.FileIO):
 ```
 
 A file IO class largely consists of:
+
 * (``` open ```);
 * (``` close ```);
 * (``` read ```);
@@ -250,6 +257,7 @@ class MyResolverHelper(resolver_helper.ResolverHelper):
 ```
 
 A resolver helper class largely consists of:
+
 * (``` OpenFileObject ```);
 * (``` OpenFileSystem ```).
 
@@ -293,6 +301,7 @@ class MyAnalyzerHelper(resolver_helper.AnalyzerHelper):
 ```
 
 An analyzer helper class largely consists of:
+
 * A FORMAT_CATEGORIES definition;
 * (``` GetFormatSpecification ```)
 
