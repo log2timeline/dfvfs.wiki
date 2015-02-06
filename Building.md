@@ -2,11 +2,13 @@
 The dfVFS source code build using [Python distutils](http://docs.python.org/distutils/), which support building a MSI and RPM.
 
 Or directly packaged with different package managers:
+
 * Using Debian package tools (DEB)
 * Using Mac OS X package tools (PKG)
 
 # Dependencies
 dfVFS depends on various other project to provide format support. These currently are:
+
 * Python 2.7 with built-in zlib, bzip2, tar support.
 * [six](https://pypi.python.org/pypi/six/)
 * [construct](http://construct.readthedocs.org/en/latest/)
