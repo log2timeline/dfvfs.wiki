@@ -1,9 +1,0 @@
-site_name: dfVFS documentation
-pages:
-- ['Home.md', 'Introduction']
-- ['Building.md', 'Building']
-- ['Development.md', 'Development']
-- ['Testing.md', 'Testing']
-- ['Internals.md', 'Internals']
-- ['Path-specifications.md', 'Path specifications']
-- ['Windows-Path-Resolver.md', 'Windows path resolver']
