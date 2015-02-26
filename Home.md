@@ -14,7 +14,7 @@ For more information see:
 ### Project status
 [Travis-CI](https://travis-ci.org/) | [AppVeyor](https://ci.appveyor.com) | [Coveralls](https://coveralls.io/)
 --- | --- | --- 
-[![build status](https://travis-ci.org/log2timeline/dfvfs.svg?branch=master)](https://travis-ci.org/log2timeline/dfvfs) | | [![Coverage Status](https://coveralls.io/repos/log2timeline/dfvfs/badge.svg?branch=master)](https://coveralls.io/r/log2timeline/dfvfs?branch=master)
+[![build status](https://travis-ci.org/log2timeline/dfvfs.svg?branch=master)](https://travis-ci.org/log2timeline/dfvfs) | N/A | [![Coverage Status](https://coveralls.io/repos/log2timeline/dfvfs/badge.svg?branch=master)](https://coveralls.io/r/log2timeline/dfvfs?branch=master)
 
 ### Storage media types
 Supported:
