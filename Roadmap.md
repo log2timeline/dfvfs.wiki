@@ -61,6 +61,10 @@ Add format support for:
 * ReFS
 * Linux-based XFS
 
+SleuthKit support is currently limited, improve support for:
+
+* ext4
+
 ### Compressed stream file types
 Add format support for:
 
