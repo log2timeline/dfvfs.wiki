@@ -37,14 +37,6 @@ Supported:
 * MBR (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 * VSS (Requires: [libvshadow/pyvshadow](https://github.com/libyal/libvshadow))
 
-Planned:
-
-* FileVault2 (CoreStorage) (Requires: [libfvde/pyfvde](https://github.com/libyal/libfvde))
-* LDM
-* LUKS (Requires: [libluksde/pyluksde](https://github.com/libyal/libluksde))
-* Linux LVM version 1, 2 (Requires: [libvslvm/pyvslvm](https://github.com/libyal/libvslvm))
-* Software Raid
-
 ### File systems
 Supported file systems:
 
@@ -70,25 +62,8 @@ Supported:
 * base32
 * base64
 
-Planned:
-
-* base64 web
-
 ### Archive file types
 Supported:
 
 * tar
 * zip
-
-Planned:
-
-* EWF-L01 and EWF-Lx01 (Requires: [libewf/pyewf](https://github.com/libyal/libewf))
-
-### Features
-Planned:
-
-* Support for recovered files
-* Support for NTFS ADS
-* Support for NTFS MFT attributes
-* Support for HFS forks
-* Replace monolithic stat with file entry attributes solution
