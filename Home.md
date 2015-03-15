@@ -10,6 +10,7 @@ For more information see:
 
 * [How to build from source](https://github.com/log2timeline/dfvfs/wiki/Building)
 * [Downloads](https://github.com/log2timeline/dfvfs/releases)
+* [Roadmap](https://github.com/log2timeline/dfvfs/wiki/Roadmap)
 
 ### Project status
 [Travis-CI](https://travis-ci.org/) | [AppVeyor](https://ci.appveyor.com) | [Coveralls](https://coveralls.io/)
