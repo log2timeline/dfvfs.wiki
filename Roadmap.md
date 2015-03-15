@@ -46,11 +46,19 @@ SleuthKit support is currently limited, improve support for:
 * MBR
 
 ### File systems
+Improvements:
 
 * Support for recovered files
 * Support for NTFS ADS
 * Support for NTFS MFT attributes
 * Support for HFS forks
+
+Add format support for:
+
+* NTFS - EFS
+* ExFat
+* ReFS
+* Linux-based XFS
 
 ### Compressed stream file types
 Add format support for:
