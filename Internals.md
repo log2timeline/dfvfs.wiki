@@ -258,8 +258,8 @@ class MyResolverHelper(resolver_helper.ResolverHelper):
 
 A resolver helper class largely consists of:
 
-* (``` OpenFileObject ```);
-* (``` OpenFileSystem ```).
+* (``` NewFileObject ```);
+* (``` NewFileSystem ```).
 
 **TODO describe a bit more what should be in the class.**
 
