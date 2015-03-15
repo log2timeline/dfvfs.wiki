@@ -58,6 +58,15 @@ Add format support for:
 * LZMA
 * XZ
 
+### Encoded stream file types
+Add format support for:
+
+* base64 web
+
+### Enctyped stream file types
+
+* AES (Pythonize libcaes?)
+
 ### Archive file types
 Add format support for:
 
