@@ -1,6 +1,6 @@
 This page contains ideas for the dfVFS roadmap.
 
-Old version: https://docs.google.com/spreadsheets/d/18I-jgTbXcveUAPb46X-0BpDfgxrnVO0T1WXsuGv02oQ/edit#gid=1
+[Previous version](https://docs.google.com/spreadsheets/d/18I-jgTbXcveUAPb46X-0BpDfgxrnVO0T1WXsuGv02oQ/edit#gid=1)
 
 ### Core
 
