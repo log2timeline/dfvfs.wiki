@@ -63,7 +63,7 @@ Add format support for:
 
 * base64 web
 
-### Enctyped stream file types
+### Encryped stream file types
 
 * AES (Pythonize libcaes?)
 
