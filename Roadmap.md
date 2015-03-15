@@ -1,4 +1,6 @@
-This page contains ideas for the dfVFS roadmap:
+This page contains ideas for the dfVFS roadmap.
+
+Old version: https://docs.google.com/spreadsheets/d/18I-jgTbXcveUAPb46X-0BpDfgxrnVO0T1WXsuGv02oQ/edit#gid=1
 
 ### Core
 
@@ -14,6 +16,18 @@ This page contains ideas for the dfVFS roadmap:
   * QCOW
   * VMDK
 
+Add format support for:
+
+* AFF 1 - 3
+* AFF 4
+* Mac OS X disk image formats
+  * dmg
+  * Mac OS X sparse bundle
+  * Mac OS X sparse image
+* Parallels
+* SGZIP
+* VDI
+
 ### Volume systems
 Add format support for:
 
@@ -23,7 +37,6 @@ Add format support for:
 * LUKS (Requires: [libluksde/pyluksde](https://github.com/libyal/libluksde))
 * Linux LVM version 1, 2 (Requires: [libvslvm/pyvslvm](https://github.com/libyal/libvslvm))
 * Linux Software Raid
-* Mac OS X disk image formats
 
 SleuthKit support is currently limited, improve support for:
 
