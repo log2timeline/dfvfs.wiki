@@ -17,7 +17,6 @@ For more information see:
 [![build status](https://travis-ci.org/log2timeline/dfvfs.svg?branch=master)](https://travis-ci.org/log2timeline/dfvfs) | N/A | [![Coverage Status](https://coveralls.io/repos/log2timeline/dfvfs/badge.svg?branch=master)](https://coveralls.io/r/log2timeline/dfvfs?branch=master)
 
 ### Storage media types
-Supported:
 
 * EWF (EWF-E01, EWF-Ex01, EWF-S01) (Requires: [libewf/pyewf](https://github.com/libyal/libewf))
 * QCOW version 1, 2, 3 (Requires: [libqcow/pyqcow](https://github.com/libyal/libqcow))
@@ -29,7 +28,6 @@ Supported:
 **Note that at the moment differential images are not supported.**
 
 ### Volume systems
-Supported:
 
 * APM (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 * BitLocker (BDE) (Requires: [libbde/pybde](https://github.com/libyal/libbde))
@@ -38,7 +36,6 @@ Supported:
 * VSS (Requires: [libvshadow/pyvshadow](https://github.com/libyal/libvshadow))
 
 ### File systems
-Supported file systems:
 
 * ext version 2, 3, 4 (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 * FAT (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
@@ -49,26 +46,22 @@ Supported file systems:
 **TODO add more detail here regarding FAT and other supported FS**
 
 ### Compressed stream file types
-Supported:
 
 * bzip2
 * gzip
 * zlib (both zlib-DEFLATE and raw-DEFLATE)
 
 ### Encoded stream file types
-Supported:
 
 * base16
 * base32
 * base64
 
 ### Archive file types
-Supported:
 
 * tar
 * zip
 
 ### Other file types
-Supported:
 
 * blob stored in SQlite
