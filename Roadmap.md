@@ -5,6 +5,7 @@ The previous version of the roadmap can be found [here](https://docs.google.com/
 ### Core
 
 * Replace monolithic stat with file entry attributes solution
+* Migration to SleuthKit 4.2 (assumed the new version is released)
 
 ### Storage media types
 Improvements:
