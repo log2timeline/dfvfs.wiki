@@ -67,3 +67,8 @@ Supported:
 
 * tar
 * zip
+
+### Other file types
+Supported:
+
+* blob stored in SQlite
