@@ -7,6 +7,7 @@ The previous version of the roadmap can be found [here](https://docs.google.com/
 * Replace monolithic stat with file entry attributes solution
 
 ### Storage media types
+Improvements:
 
 * Add differential image (parent image file) support:
   * QCOW
