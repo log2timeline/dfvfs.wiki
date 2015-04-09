@@ -16,10 +16,3 @@ If you're running git on Windows make sure you have autocrlf turned off otherwis
 ```
 git config --global core.autocrlf false
 ```
-
-There is also:
-```
-./utils/run_tests.sh
-```
-
-Which is a script to run the tests individually and is intended for development purposes.
