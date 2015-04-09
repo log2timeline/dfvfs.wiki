@@ -125,7 +125,7 @@ To build a distributable source package run:
 python setup.py sdist
 ```
 
-This will create a msi file in the dist sub directory, e.g.
+This will create a tar.gz file in the dist sub directory, e.g.
 ```
 dist/dfvfs-20140102.tar.gz
 ```
