@@ -195,12 +195,12 @@ Next install the build files
 
 If you are planning to distribute dfvfs.pkg make sure it contains a copy of the APL license:
 ```
-find $PWD/tmp -type d -name \*.egg-info -exec cp LICENSE.TXT {} \;
+find $PWD/tmp -type d -name \*.egg-info -exec cp LICENSE {} \;
 ```
 
 To create the package (directory):
 ```
-pkgbuild --root $PWD/tmp --identifier com.google.code.p.dfvfs --version <version> --ownership recommended ../dfvfs-<version>.pkg
+pkgbuild --root $PWD/tmp --identifier com.github.log2timeline.dfvfs --version <version> --ownership recommended ../dfvfs-<version>.pkg
 ```
 
 To create a distributable disk image:
