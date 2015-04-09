@@ -7,7 +7,7 @@ Or directly packaged with different package managers:
 * Using Mac OS X package tools (PKG)
 
 # Dependencies
-dfVFS depends on various other project to provide format support. These currently are:
+dfVFS depends on various other projects to provide format support, these currently are:
 
 * Python 2.7 with built-in zlib, bzip2, tar support.
 * [six](https://pypi.python.org/pypi/six/)
