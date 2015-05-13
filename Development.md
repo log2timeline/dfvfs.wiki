@@ -23,6 +23,7 @@ First let's start with the initial boiler plate:
 # -*- coding: utf-8 -*-
 """Script to recursively calculate a message digest hash for every file."""
 
+from __future__ import print_function
 # TODO: add imports here.
 import sys
 
@@ -74,10 +75,10 @@ And to the Main function add code that sets:
   options = args_parser.parse_args()
 
   if not options.source:
-    print u'Source value is missing.'
-    print u''
+    print(u'Source value is missing.')
+    print(u'')
     args_parser.print_help()
-    print u''
+    print(u'')
     return False
 ```
 
@@ -389,18 +390,18 @@ Add a class method to determine the next level from a SleuthKit supported partit
           definitions.TYPE_INDICATOR_TSK_PARTITION, location=u'/p1',
           parent=source_path_spec)
 
-    print u'The following partitions were found:'
-    print u'Identifier\tOffset\t\tSize'
+    print(u'The following partitions were found:')
+    print(u'Identifier\tOffset\t\tSize')
     for volume in volume_system.volumes:
       if hasattr(volume, 'identifier'):
         volume_extent = volume.extents[0]
-        print u'{0:s}\t\t0x{1:08x}\t{2:d}'.format(
-            volume.identifier, volume_extent.offset, volume_extent.size)
+        print(u'{0:s}\t\t0x{1:08x}\t{2:d}'.format(
+            volume.identifier, volume_extent.offset, volume_extent.size))
 
-    print u''
+    print(u'')
 
     while True:
-      print (
+      print(
           u'Please specify the identifier of the partition that should '
           u'be processed:')
 
@@ -410,11 +411,11 @@ Add a class method to determine the next level from a SleuthKit supported partit
       if selected_volume_identifier in volume_identifiers:
         break
 
-      print u''
-      print (
+      print(u'')
+      print(
           u'Unsupported partition identifier, please try again or abort '
           u'with Ctrl^C.')
-      print u''
+      print(u'')
 
     location = u'/{0:s}'.format(selected_volume_identifier)
 
@@ -577,7 +578,7 @@ class StdoutWriter(object):
       path: the path of the file.
       hash_value: the message digest hash calculated over the file data.
     """
-    print u'{0:s}\t{1:s}'.format(hash_value, path)
+    print(u'{0:s}\t{1:s}'.format(hash_value, path))
 ```
 
 ## Connecting the dots
@@ -587,8 +588,8 @@ What remains now is to connect the dots and add the program logic to the Main fu
   output_writer = StdoutWriter()
 
   if not output_writer.Open():
-    print 'Unable to open output writer.'
-    print ''
+    print(u'Unable to open output writer.')
+    print(u'')
     return False
 
   return_value = True
@@ -599,14 +600,14 @@ What remains now is to connect the dots and add the program logic to the Main fu
 
     recursive_hasher.CalculateHashes(base_path_spec, output_writer)
 
-    print u''
-    print u'Completed.'
+    print(u'')
+    print(u'Completed.')
 
   except KeyboardInterrupt:
     return_value = False
 
-    print u''
-    print u'Aborted by user.'
+    print(u'')
+    print(u'Aborted by user.')
 
   output_writer.Close()
 
@@ -739,18 +740,18 @@ The ``` _GetNextLevelTSKPartionVolumeSystemPathSpec ``` method is re-implemented
       selected_volume_identifier = u'p1'
 
     else:
-      print u'The following partitions were found:'
-      print u'Identifier\tOffset\t\tSize'
+      print(u'The following partitions were found:')
+      print(u'Identifier\tOffset\t\tSize')
       for volume in volume_system.volumes:
         if hasattr(volume, 'identifier'):
           volume_extent = volume.extents[0]
-          print u'{0:s}\t\t0x{1:08x}\t{2:d}'.format(
-              volume.identifier, volume_extent.offset, volume_extent.size)
+          print(u'{0:s}\t\t0x{1:08x}\t{2:d}'.format(
+              volume.identifier, volume_extent.offset, volume_extent.size))
 
-      print u''
+      print(u'')
 
       while True:
-        print (
+        print(
             u'Please specify the identifier of the partition that should '
             u'be processed:')
 
@@ -760,11 +761,11 @@ The ``` _GetNextLevelTSKPartionVolumeSystemPathSpec ``` method is re-implemented
         if selected_volume_identifier in volume_identifiers:
           break
 
-        print u''
-        print (
+        print(u'')
+        print(
             u'Unsupported partition identifier, please try again or abort '
             u'with Ctrl^C.')
-        print u''
+        print(u'')
 
     # We need to return the path specification as defined by the scan node.
     selected_location = u'/{0:s}'.format(selected_volume_identifier)
