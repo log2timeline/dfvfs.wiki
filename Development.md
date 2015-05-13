@@ -262,8 +262,8 @@ Note that the dfVFS analyzer can return more than one type indicator. The idea b
 
       if not type_indicators:
         logging.warning((
-          u'Unable to find a supported file system, calculating digest hash '
-          u'of file: {0:s} instead.').format(source_path)
+            u'Unable to find a supported file system, calculating digest hash '
+            u'of file: {0:s} instead.').format(source_path)
         path_spec = path_spec_factory.Factory.NewPathSpec(
             definitions.TYPE_INDICATOR_OS, location=source_path)
 
