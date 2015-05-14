@@ -63,21 +63,21 @@ And to the Main function add code that sets:
 * a program argument named source
 
 ```
-  args_parser = argparse.ArgumentParser(description=(
+  argument_parser = argparse.ArgumentParser(description=(
       'Calculates a message digest hash for every file in a directory or '
       'storage media image.'))
 
-  args_parser.add_argument(
+  argument_parser.add_argument(
       'source', nargs='?', action='store', metavar='image.raw',
       default=None, help=('path of the directory or filename of a storage '
                           'media image containing the file.'))
 
-  options = args_parser.parse_args()
+  options = argument_parser.parse_args()
 
   if not options.source:
     print(u'Source value is missing.')
     print(u'')
-    args_parser.print_help()
+    argument_parser.print_help()
     print(u'')
     return False
 ```
