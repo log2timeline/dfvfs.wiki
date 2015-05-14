@@ -439,7 +439,7 @@ Add a class method to determine the next level from a SleuthKit supported partit
     print(u'The following partitions were found:')
     print(u'Identifier\tOffset\t\tSize')
 
-    for volume_identifier in volume_identifiers:
+    for volume_identifier in sorted(volume_identifiers):
       volume = volume_system.GetVolumeByIdentifier(volume_identifier)
       if not volume:
         raise RuntimeError(
