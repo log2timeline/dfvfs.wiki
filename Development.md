@@ -15,7 +15,6 @@ First let's start with the initial boiler plate:
 * the shebang
 * the encoding of the source file
 * a description of what the script is supposed to do
-* an Open Source license; APL in this case
 * the main function skeleton
 
 ```
