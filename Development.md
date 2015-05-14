@@ -351,8 +351,14 @@ Add the necessary import:
 from dfvfs.volume import tsk_volume_system
 ```
 
-Add a helper class method to print the volume sizes as a human readable string.
+Add class constants to define the human readable size units:
+```
+  # For context see: http://en.wikipedia.org/wiki/Byte
+  _UNITS_1000 = [u'B', u'kB', u'MB', u'GB', u'TB', u'EB', u'ZB', u'YB']
+  _UNITS_1024 = [u'B', u'KiB', u'MiB', u'GiB', u'TiB', u'EiB', u'ZiB', u'YiB']
+```
 
+Add a helper class method to print the volume sizes as a human readable size string.
 ```
   def _GetHumanReadableSize(self, size):
     """Retrieves a human readable string of the size.
