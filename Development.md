@@ -861,5 +861,5 @@ PathSpec does not allow you to pass unused keyword argument. If you get this err
 # More information
 Other code that implements dfVFS that can be used as an example:
 
-* [winevt-kb: message_strings.py](https://github.com/libyal/winevt-kb/blob/master/extract.py)
+* [winevt-kb: extract.py](https://github.com/libyal/winevt-kb/blob/master/extract.py)
 * [winreg-kb](https://github.com/libyal/winreg-kb)
