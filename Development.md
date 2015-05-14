@@ -800,7 +800,8 @@ The ``` _GetNextLevelTSKPartionVolumeSystemPathSpec ``` method is re-implemented
         volume = volume_system.GetVolumeByIdentifier(volume_identifier)
         if not volume:
           raise RuntimeError(
-              u'Volume missing for identifier: {0:s}.'.format(volume_identifier))
+              u'Volume missing for identifier: {0:s}.'.format(
+                  volume_identifier))
 
         volume_extent = volume.extents[0]
         print(
