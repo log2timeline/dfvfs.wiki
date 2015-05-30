@@ -57,7 +57,7 @@ See [plaso's build instructions](https://sites.google.com/a/kiddaland.net/plaso/
 See [plaso's build instructions](https://sites.google.com/a/kiddaland.net/plaso/developer/building-the-tool/) on how to build and install construct.
 
 ## protobuf
-See [plaso's build instructions](https://sites.google.com/a/kiddaland.net/plaso/developer/building-the-tool/) on how to build and install libprotobuf and Python-bindings.
+See [plaso's build instructions](https://github.com/log2timeline/plaso/wiki) on how to build and install libprotobuf and Python-bindings.
 
 ## SleuthKit
 The SleuthKit will be build for use in pytsk.
