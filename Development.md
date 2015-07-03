@@ -287,13 +287,13 @@ Handling volume systems can be complex since we have to deal with various scenar
 
 To find the upper level volume system we add several class methods to the RecursiveHasher class, namely:
 
-* ``` _GetNextLevelTSKPartionVolumeSystemPathSpec; ``` which determines the next level from a SleuthKit supported partitioning (volume) system;
-* ``` _GetNextLevelVshadowVolumeSystemPathSpec; ``` which determines the next level from a Volume Shadow Snapshot (VSS) volume system;
-* ``` _GetUpperLevelVolumeSystemPathSpec; ``` which will determine the path specification of the upper level volume system.
+* `_GetNextLevelTSKPartionVolumeSystemPathSpec`; which determines the next level from a SleuthKit supported partitioning (volume) system;
+* `_GetNextLevelVshadowVolumeSystemPathSpec`; which determines the next level from a Volume Shadow Snapshot (VSS) volume system;
+* `_GetUpperLevelVolumeSystemPathSpec`; which will determine the path specification of the upper level volume system.
 
 Support for other volume systems might be added in the future, therefore we choose to bail out when dfVFS detects a volume system the recursive hasher script does not support.
 
-In the ``` _GetUpperLevelVolumeSystemPathSpec ``` method the dfVFS format analyzer is used to look for supported volume systems.
+In the `_GetUpperLevelVolumeSystemPathSpec` method the dfVFS format analyzer is used to look for supported volume systems.
 
 Add a class method to determine the path specification of the upper level volume system.
 ```
@@ -338,7 +338,7 @@ Add a class method to determine the path specification of the upper level volume
     return path_spec
 ```
 
-In the ``` _GetNextLevelTSKPartionVolumeSystemPathSpec ``` method the dfVFS SleuthKit volume system is used to determine the available partitions. The function:
+In the `_GetNextLevelTSKPartionVolumeSystemPathSpec` method the dfVFS SleuthKit volume system is used to determine the available partitions. The function:
 
 * raises an exception if no available partitions were found, because this means the SleuthKit found a supported partitioning system but it does not contain usable partitions and manual inspection might be required;
 * returns a path specification if one available partition was found;
@@ -505,7 +505,7 @@ And finally we replace our reminder:
       # TODO: determine which volume should be processed.
 ```
 
-by a call to ``` _GetUpperLevelVolumeSystemPathSpec ```:
+by a call to `_GetUpperLevelVolumeSystemPathSpec`:
 ```
       path_spec = self._GetUpperLevelVolumeSystemPathSpec(path_spec)
 ```
@@ -513,13 +513,13 @@ by a call to ``` _GetUpperLevelVolumeSystemPathSpec ```:
 ### The method to recursively calculate message digest hashes
 To recursively calculate message digest hashes we add several class methods to the RecursiveHasher class, namely:
 
-* ``` CalculateHashes; ``` which will take the base path specification and recursively calculate message digest hashes;
-* ``` _CalculateHashesFileEntry; ``` which will take a dfVFS file entry object and recursively calculate message digest hashes;
-* ``` _CalculateHashFileEntry; ``` which will take a dfVFS file entry object and calculates a MD5 (message digest) hash of the corresponding file data.
+* `CalculateHashes`; which will take the base path specification and recursively calculate message digest hashes;
+* `_CalculateHashesFileEntry`; which will take a dfVFS file entry object and recursively calculate message digest hashes;
+* `_CalculateHashFileEntry`; which will take a dfVFS file entry object and calculates a MD5 (message digest) hash of the corresponding file data.
 
-In the ``` CalculateHashes ``` method the dfVFS resolver is used to resolve a path specification into a file system and file entry object.
+In the `CalculateHashes` method the dfVFS resolver is used to resolve a path specification into a file system and file entry object.
 
-* The file system object is used in ``` _CalculateHashesFileEntry ``` method to join path segments to create a represent-able version of the operating system path or path within the image.
+* The file system object is used in `_CalculateHashesFileEntry` method to join path segments to create a represent-able version of the operating system path or path within the image.
 * The file entry object is used to recurs through the file entry hierarchy.
 
 Add the necessary import:
@@ -583,7 +583,7 @@ Add a class constant to define the read buffer size:
   _READ_BUFFER_SIZE = 32768
 ```
 
-In the ``` _CalculateHashFileEntry ``` method the file-like object is obtained from the file entry object by calling it's GetFileObject method. Note that the file-like is opened on return and that an explicit close of the file-like object removes it from the resolver cache (if used).
+In the `_CalculateHashFileEntry` method the file-like object is obtained from the file entry object by calling it's GetFileObject method. Note that the file-like is opened on return and that an explicit close of the file-like object removes it from the resolver cache (if used).
 
 Add a class method to calculate the MD5 message digest hash given a file entry object.
 ```
@@ -686,157 +686,71 @@ from dfvfs.helpers import source_scanner
 Next we revisit the GetBasePathSpec method.
 
 ```
-  def GetBasePathSpec(self, source_path):
-    """Determines the base path specification.
+  def GetBasePathSpecs(self, source_path):
+    """Determines the base path specifications.
 
     Args:
       source_path: the source path.
 
     Returns:
-      The base path specification (instance of dfvfs.PathSpec).
+      A list of path specification (instances of dfvfs.PathSpec).
 
     Raises:
       RuntimeError: if the source path does not exists, or if the source path
                     is not a file or directory, or if the format of or within
                     the source file is not supported.
     """
-    if not os.path.exists(source_path):
-      raise RuntimeError(u'No such source: {0:s}.'.format(source_path))
+    if (not source_path.startswith(u'\\\\.\\') and
+        not os.path.exists(source_path)):
+      raise RuntimeError(
+          u'No such device, file or directory: {0:s}.'.format(source_path))
 
-    scanner = source_scanner.SourceScanner()
     scan_context = source_scanner.SourceScannerContext()
-    scan_path_spec = None
-
     scan_context.OpenSourcePath(source_path)
 
-    while True:
-      scanner.Scan(scan_context, scan_path_spec=scan_path_spec)
+    try:
+      self._source_scanner.Scan(scan_context)
+    except (errors.BackEndError, ValueError) as exception:
+      raise RuntimeError(
+          u'Unable to scan source with error: {0:s}.'.format(exception))
 
-      # The source is a directory or file.
-      if scan_context.source_type in [
-          scan_context.SOURCE_TYPE_DIRECTORY, scan_context.SOURCE_TYPE_FILE]:
-        break
+    if scan_context.source_type not in [
+        scan_context.SOURCE_TYPE_STORAGE_MEDIA_DEVICE,
+        scan_context.SOURCE_TYPE_STORAGE_MEDIA_IMAGE]:
+      scan_node = scan_context.GetRootScanNode()
+      return [scan_node.path_spec]
 
-      if not scan_context.last_scan_node:
-        raise RuntimeError(
-            u'No supported file system found in source: {0:s}.'.format(
-                source_path))
+    # Get the first node where where we need to decide what to process.
+    scan_node = scan_context.GetRootScanNode()
+    while len(scan_node.sub_nodes) == 1:
+      scan_node = scan_node.sub_nodes[0]
 
-      # The source scanner found a file system.
-      if scan_context.last_scan_node.type_indicator in [
-          definitions.TYPE_INDICATOR_TSK]:
-        break
-
-      # The source scanner found a BitLocker encrypted volume and we need
-      # a credential to unlock the volume.
-      if scan_context.last_scan_node.type_indicator in [
-          definitions.TYPE_INDICATOR_BDE]:
-        # TODO: ask for password.
-        scan_path_spec = scan_context.last_scan_node.path_spec
-
-      # The source scanner found a partition table and we need to know
-      # which partition to process.
-      elif scan_context.last_scan_node.type_indicator in [
-          definitions.TYPE_INDICATOR_TSK_PARTITION]:
-        scan_path_spec = self._GetNextLevelTSKPartionVolumeSystemPathSpec(
-            scan_context)
-
-      # The source scanner found Volume Shadow Snapshot and we need to know
-      # which one to process.
-      elif scan_context.last_scan_node.type_indicator in [
-          definitions.TYPE_INDICATOR_VSHADOW]:
-        scan_path_spec = self._GetNextLevelVshadowVolumeSystemPathSpec(
-            scan_context)
-
-      else:
-        raise RuntimeError(
-            u'Unsupported volume system found in source: {0:s}.'.format(
-                source_path))
-
-    return scan_context.last_scan_node.path_spec
-```
-
-The ``` _GetNextLevelTSKPartionVolumeSystemPathSpec ``` method is re-implemented as:
-
-```
-  def _GetNextLevelTSKPartionVolumeSystemPathSpec(self, scan_context):
-    """Determines the next level volume system path specification.
-
-    Args:
-      scan_context: the scan context (instance of source_scanner.ScanContext).
-
-    Returns:
-      The next level volume system path specification (instance of
-      dfvfs.PathSpec) or None.
-
-    Raises:
-      RuntimeError: if the scan context is invalid.
-    """
-    if (not scan_context or not scan_context.last_scan_node or
-        not scan_context.last_scan_node.path_spec):
-      raise RuntimeError(u'Invalid scan context.')
-
-    volume_system = tsk_volume_system.TSKVolumeSystem()
-    volume_system.Open(scan_context.last_scan_node.path_spec)
-
-    volume_identifiers = []
-    for volume in volume_system.volumes:
-      volume_identifier = getattr(volume, 'identifier', None)
-      if volume_identifier:
-        volume_identifiers.append(volume_identifier)
-
-    if not volume_identifiers:
-      logging.warning(u'No supported partitions found.')
-      return
-
-    if len(volume_identifiers) == 1:
-      selected_volume_identifier = u'p1'
+    # The source scanner found a partition table and we need to determine
+    # which partition needs to be processed.
+    if scan_node.type_indicator != definitions.TYPE_INDICATOR_TSK_PARTITION:
+      partition_identifiers = None
 
     else:
-      print(u'The following partitions were found:')
-      print(u'Identifier\tOffset\t\tSize')
+      partition_identifiers = self._GetTSKPartitionIdentifiers(scan_node)
 
-      for volume_identifier in volume_identifiers:
-        volume = volume_system.GetVolumeByIdentifier(volume_identifier)
-        if not volume:
-          raise RuntimeError(
-              u'Volume missing for identifier: {0:s}.'.format(
-                  volume_identifier))
+    base_path_specs = []
+    if not partition_identifiers:
+      self._ScanVolume(scan_context, scan_node, base_path_specs)
 
-        volume_extent = volume.extents[0]
-        print(
-            u'{0:s}\t\t{1:d} (0x{1:08x})\t{2:s}'.format(
-                volume.identifier, volume_extent.offset,
-                self._FormatHumanReadableSize(volume_extent.size)))
+    else:
+      for partition_identifier in partition_identifiers:
+        location = u'/{0:s}'.format(partition_identifier)
+        sub_scan_node = scan_node.GetSubNodeByLocation(location)
+        self._ScanVolume(scan_context, sub_scan_node, base_path_specs)
 
-      print(u'')
+    if not base_path_specs:
+      raise RuntimeError(
+          u'No supported file system found in source.')
 
-      while True:
-        print(
-            u'Please specify the identifier of the partition that should '
-            u'be processed:')
-
-        selected_volume_identifier = sys.stdin.readline()
-        selected_volume_identifier = selected_volume_identifier.strip()
-
-        if selected_volume_identifier in volume_identifiers:
-          break
-
-        print(u'')
-        print(
-            u'Unsupported partition identifier, please try again or abort '
-            u'with Ctrl^C.')
-        print(u'')
-
-    # We need to return the path specification as defined by the scan node.
-    selected_location = u'/{0:s}'.format(selected_volume_identifier)
-    for scan_sub_node in scan_context.last_scan_node.sub_nodes:
-      location = getattr(scan_sub_node.path_spec, 'location', u'')
-      if location == selected_location:
-        return scan_sub_node.path_spec
+    return base_path_specs
 ```
 
-**TODO**
+The `_GetNextLevelTSKPartionVolumeSystemPathSpec`, `_GetNextLevelVshadowVolumeSystemPathSpec` and `_GetUpperLevelVolumeSystemPathSpec` methods are re-implemented as several helper methods for more information see: [recursive_hasher2.py](https://github.com/log2timeline/dfvfs/blob/master/examples/recursive_hasher2.py)
 
 And finally we revisit the CalculateHashes method to handle more than one base path specification.
 
@@ -875,7 +789,8 @@ help(tsk_file_entry.TSKFileEntry)
 ```
 
 ## Path specifications
-``` Factory.NewPathSpec ``` in path_spec/factory.py returns:
+`Factory.NewPathSpec` in path_spec/factory.py returns:
+
 ```
 ValueError: Unused keyword arguments.
 ```
