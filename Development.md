@@ -709,7 +709,7 @@ Next we revisit the GetBasePathSpec method.
     scan_context.OpenSourcePath(source_path)
 
     while True:
-      scan_context = scanner.Scan(scan_context, scan_path_spec=scan_path_spec)
+      scanner.Scan(scan_context, scan_path_spec=scan_path_spec)
 
       # The source is a directory or file.
       if scan_context.source_type in [
