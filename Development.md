@@ -359,8 +359,8 @@ Add class constants to define the human readable size units:
 
 Add a helper class method to print the volume sizes as a human readable size string.
 ```
-  def _GetHumanReadableSize(self, size):
-    """Retrieves a human readable string of the size.
+  def _FormatHumanReadableSize(self, size):
+    """Formats the size as a human readable string.
 
     Args:
       size: The size in bytes.
@@ -448,7 +448,7 @@ Add a class method to determine the next level from a SleuthKit supported partit
       print(
           u'{0:s}\t\t{1:d} (0x{1:08x})\t{2:s}'.format(
               volume.identifier, volume_extent.offset,
-              self._GetHumanReadableSize(volume_extent.size)))
+              self._FormatHumanReadableSize(volume_extent.size)))
 
     print(u'')
 
@@ -806,7 +806,7 @@ The ``` _GetNextLevelTSKPartionVolumeSystemPathSpec ``` method is re-implemented
         print(
             u'{0:s}\t\t{1:d} (0x{1:08x})\t{2:s}'.format(
                 volume.identifier, volume_extent.offset,
-                self._GetHumanReadableSize(volume_extent.size)))
+                self._FormatHumanReadableSize(volume_extent.size)))
 
       print(u'')
 
