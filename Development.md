@@ -837,6 +837,30 @@ The ``` _GetNextLevelTSKPartionVolumeSystemPathSpec ``` method is re-implemented
 
 **TODO**
 
+And finally we revisit the CalculateHashes method to handle more than one base path specification.
+
+```
+  def CalculateHashes(self, base_path_specs, output_writer):
+    """Recursive calculates hashes starting with the base path specification.
+
+    Args:
+      base_path_specs: a list of source path specification (instances
+                       of dfvfs.PathSpec).
+      output_writer: the output writer (instance of StdoutWriter).
+    """
+    for base_path_spec in base_path_specs:
+      file_system = resolver.Resolver.OpenFileSystem(base_path_spec)
+      file_entry = resolver.Resolver.OpenFileEntry(base_path_spec)
+      if file_entry is None:
+        logging.warning(
+            u'Unable to open base path specification:\n{0:s}'.format(
+                base_path_spec.comparable))
+        continue
+
+      self._CalculateHashesFileEntry(
+          file_system, file_entry, u'', output_writer)
+```
+
 # Troubleshooting
 To determine what attributes and members a certain dfVFS object provides. Start an interactive Python shell, e.g.
 ```
