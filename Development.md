@@ -750,7 +750,7 @@ Next we revisit the GetBasePathSpec method.
     return base_path_specs
 ```
 
-The `_GetNextLevelTSKPartionVolumeSystemPathSpec`, `_GetNextLevelVshadowVolumeSystemPathSpec` and `_GetUpperLevelVolumeSystemPathSpec` methods are re-implemented as several helper methods for more information see: [recursive_hasher2.py](https://github.com/log2timeline/dfvfs/blob/master/examples/recursive_hasher2.py)
+What `GetBasePathSpecs` now does is have the source scanner determine supported file systems and then check the resulting scan nodes to see if additional input is needed to determine which file systems needs to be hashed recursively. Therefore the `_GetNextLevelTSKPartionVolumeSystemPathSpec`, `_GetNextLevelVshadowVolumeSystemPathSpec` and `_GetUpperLevelVolumeSystemPathSpec` methods have been rewritten. For more information see: [recursive_hasher2.py](https://github.com/log2timeline/dfvfs/blob/master/examples/recursive_hasher2.py)
 
 And finally we revisit the CalculateHashes method to handle more than one base path specification.
 
