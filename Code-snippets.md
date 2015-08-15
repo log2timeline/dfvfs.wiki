@@ -1,10 +1,30 @@
-Opening a volume as data range:
+## Volume as data range
+Assume we have a QCOW2 image:
+```
+qcowmount image.qcow2 fuse/
+```
+
+Containing the following partition table:
+```
+mmls fuse/qcow1 
+DOS Partition Table
+Offset Sector: 0
+Units are in 512-byte sectors
+
+     Slot    Start        End          Length       Description
+00:  Meta    0000000000   0000000000   0000000001   Primary Table (#0)
+01:  -----   0000000000   0000000062   0000000063   Unallocated
+02:  00:00   0000000063   0016755794   0016755732   NTFS (0x07)
+03:  -----   0016755795   0016777215   0000021421   Unallocated
+```
+
+We can use the following dfVFS code snippet to create a file-like object of the volume stored in partition 1 (slot `00:00`).
 ```
 from dfvfs.lib import definitions
 from dfvfs.path import factory
 from dfvfs.resolver import resolver
 
-location = u'image.qcow'
+location = u'image.qcow2'
 range_offset = 63 * 512
 range_size = 16755732 * 512
 
