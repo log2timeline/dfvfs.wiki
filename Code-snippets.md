@@ -56,7 +56,7 @@ tsk_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_TSK, loca
 file_entry = resolver.Resolver.OpenFileEntry(tsk_path_spec)
 ```
 
-To iterate over the sub file entries:
+To iterate over the sub file entries in the root directory:
 
 ```
 for sub_file_entry in file_entry.sub_file_entries:
