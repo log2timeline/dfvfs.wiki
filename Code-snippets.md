@@ -1,5 +1,6 @@
-## Volume as data range
-Assume we have a QCOW2 image:
+# Working with storage media images
+
+Assume we have a QCOW2 storage media image:
 ```
 qcowmount image.qcow2 fuse/
 ```
@@ -18,7 +19,9 @@ Units are in 512-byte sectors
 03:  -----   0016755795   0016777215   0000021421   Unallocated
 ```
 
-We can use the following dfVFS code snippet to create a file-like object of the volume stored in partition 1 (slot `00:00`).
+## Exposing a volume as a data range
+
+We can use dfVFS to create a file-like object of the volume stored in partition 1 (slot `00:00`).
 ```
 from dfvfs.lib import definitions
 from dfvfs.path import factory
@@ -34,3 +37,21 @@ data_range_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_DA
 
 file_object = resolver.Resolver.OpenFileObject(data_range_path_spec)
 ```
+
+## Traversing a file system
+
+```
+from dfvfs.lib import definitions
+from dfvfs.path import factory
+from dfvfs.resolver import resolver
+
+location = u'image.qcow2'
+
+os_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_OS, location=location)
+qcow_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_QCOW, parent=os_path_spec)
+tsk_partition_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_TSK_PARTITION, location=u'/p1', parent=qcow_path_spec)
+tsk_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_TSK, location=u'/', parent=tsk_partition_path_spec)
+
+file_entry = resolver.Resolver.OpenFileEntry(tsk_path_spec)
+```
+
