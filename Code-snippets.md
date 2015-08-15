@@ -1,4 +1,4 @@
-# Working with storage media images
+# Storage media images
 
 Assume we have a QCOW2 storage media image:
 ```
