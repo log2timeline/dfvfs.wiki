@@ -21,7 +21,7 @@ Units are in 512-byte sectors
 
 ## Exposing a volume as a data range
 
-We can use dfVFS to create a file-like object of the volume stored in partition 1 (slot `00:00`).
+To create a file-like object of the volume stored in partition 1 (slot `00:00`).
 ```
 from dfvfs.lib import definitions
 from dfvfs.path import factory
@@ -40,6 +40,7 @@ file_object = resolver.Resolver.OpenFileObject(data_range_path_spec)
 
 ## Traversing a file system
 
+To retrieve a file entry of the root directory:
 ```
 from dfvfs.lib import definitions
 from dfvfs.path import factory
@@ -55,3 +56,9 @@ tsk_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_TSK, loca
 file_entry = resolver.Resolver.OpenFileEntry(tsk_path_spec)
 ```
 
+To iterate over the sub file entries:
+
+```
+for sub_file_entry in file_entry.sub_file_entries:
+  print(sub_file_entry.name)
+```
