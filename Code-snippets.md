@@ -1,3 +1,5 @@
+This page contains a wide range of code snippets for using dfVFS.
+
 # Storage media images
 
 Assume we have a QCOW2 storage media image:
