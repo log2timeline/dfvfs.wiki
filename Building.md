@@ -17,6 +17,7 @@ dfVFS depends on various other projects to provide format support. These current
 * [pytsk](https://github.com/py4n6/pytsk)
 * [libbde](https://github.com/libyal/libbde)
 * [libewf](https://github.com/libyal/libewf)
+* [libfsntfs](https://github.com/libyal/libfsntfs)
 * [libqcow](https://github.com/libyal/libqcow)
 * [libsigscan](https://github.com/libyal/libsigscan)
 * [libsmdev](https://github.com/libyal/libsmdev)
@@ -48,13 +49,13 @@ Checking availability and versions of dfVFS dependencies.
 [OK]		libvshadow (pyvshadow) version: 20131209
 ```
 
-Check if [plaso's downloads](https://googledrive.com/host/0B30H7z4S52FleW5vUHBnblJfcjg/3rd%20party/) already provide a pre-built version of the dependency. If not try your luck with the build instructions mentioned in the following sections.
+Check if the [l2tbinaries](https://github.com/log2timeline/l2tbinaries) project already provide a pre-built version of the dependency. If not try your luck with the build instructions mentioned in the following sections.
 
 ## six
-See [plaso's build instructions](https://sites.google.com/a/kiddaland.net/plaso/developer/building-the-tool/) on how to build and install six.
+See [plaso's build instructions](https://github.com/log2timeline/plaso/wiki) on how to build and install six.
 
 ## construct
-See [plaso's build instructions](https://sites.google.com/a/kiddaland.net/plaso/developer/building-the-tool/) on how to build and install construct.
+See [plaso's build instructions](https://github.com/log2timeline/plaso/wiki) on how to build and install construct.
 
 ## protobuf
 See [plaso's build instructions](https://github.com/log2timeline/plaso/wiki) on how to build and install libprotobuf and Python-bindings.
@@ -72,6 +73,9 @@ See: [libbde: Building](https://github.com/libyal/libbde/wiki/Building)
 
 ## libewf
 See: [libewf: Building](https://github.com/libyal/libewf/wiki/Building)
+
+## libfsntfs
+See: [libfsntfs: Building](https://github.com/libyal/libfsntfs/wiki/Building)
 
 ## libqcow
 See: [libqcow: Building](https://github.com/libyal/libqcow/wiki/Building)
