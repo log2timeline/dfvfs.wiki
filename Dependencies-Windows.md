@@ -94,12 +94,12 @@ Download the latest source package from: https://github.com/libyal/libqcow/relea
 
 Extract the source package:
 ```
-tar xfv libqcow-alpha-20131013.tar.gz
+tar xfv libqcow-alpha-20150105.tar.gz
 ```
 
 Open the Microsoft Visual Studio 2008 solution file:
 ```
-C:\plaso-build\libqcow-20131013\msvcspp\libqcow.sln
+C:\plaso-build\libqcow-20150105\msvcspp\libqcow.sln
 ```
 
 Build the solution.
@@ -108,14 +108,14 @@ For information on how to create a 64-bit build on Visual Studio 2010 express al
 
 To build the MSI file run the following commands from the build root directory:
 ```
-cd libqcow-20131013\pyqcow\
+cd libqcow-20150105\pyqcow\
 C:\Python27\python.exe setup.py bdist_msi
 cd ..\..
 ```
 
 This will create a MSI in the dist sub directory e.g.:
 ```
-dist\pyevt-20131013.1.win32-py2.7.msi
+dist\pyevt-20150105.1.win32-py2.7.msi
 ```
 
 Install the MSI.
