@@ -115,7 +115,7 @@ cd ..\..
 
 This will create a MSI in the dist sub directory e.g.:
 ```
-dist\pyevt-20150105.1.win32-py2.7.msi
+dist\pyqcow-20150105.1.win32-py2.7.msi
 ```
 
 Install the MSI.
