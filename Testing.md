@@ -1,5 +1,5 @@
 # Automated tests
-The dfvfs package comes with automated tests. These tests are stored in the ``` *_test.py ``` files.
+The dfvfs package comes with automated tests. These tests are stored in the ```tests``` subdirectory.
 
 To run the automated tests:
 ```
