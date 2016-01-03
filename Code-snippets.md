@@ -64,3 +64,24 @@ To iterate over the sub file entries in the root directory:
 for sub_file_entry in file_entry.sub_file_entries:
   print(sub_file_entry.name)
 ```
+
+## Retrieving an inode value
+
+```
+from dfvfs.lib import definitions
+from dfvfs.path import factory
+from dfvfs.resolver import resolver
+
+image_location = u'image.E01'
+file_location = u'/Users/MyUser/AppData/Local/Microsoft/Office/15.0/OfficeFileCache/MyFile.txt'
+
+os_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_OS, location=image_location)
+ewf_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_EWF, parent=os_path_spec)
+tsk_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_TSK, location=file_location, parent=ewf_path_spec)
+
+file_entry = resolver.Resolver.OpenFileEntry(tsk_path_spec)
+
+stat_object = file_entry.GetStat()
+
+print(u'Inode: {0:d}'.format(stat_object.ino))
+```
