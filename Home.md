@@ -59,6 +59,10 @@ For more information see:
 * base32
 * base64
 
+#### Encrypted stream file types
+
+* Upcoming
+
 #### Archive file types
 
 * tar
