@@ -68,36 +68,21 @@ See: [pytsk: Building the SleuthKit from source](https://github.com/py4n6/pytsk/
 ## pytsk
 See: [pytsk: Building](https://github.com/py4n6/pytsk/wiki/Building)
 
-## libbde
-See: [libbde: Building](https://github.com/libyal/libbde/wiki/Building)
+## libyal
+The following instructions apply to the following dependencies:
 
-## libewf
-See: [libewf: Building](https://github.com/libyal/libewf/wiki/Building)
-
-## libfsntfs
-See: [libfsntfs: Building](https://github.com/libyal/libfsntfs/wiki/Building)
-
-## libqcow
-See: [libqcow: Building](https://github.com/libyal/libqcow/wiki/Building)
-
-## libsigscan
-See: [libsigscan: Building](https://github.com/libyal/libsigscan/wiki/Building)
-
-## libsmdev
-See: [libsmdev: Building](https://github.com/libyal/libsmdev/wiki/Building)
-
-## libsmraw
-See: [libsmraw: Building](https://github.com/libyal/libsmraw/wiki/Building)
-
-## libvhdi
-See: [libvhdi: Building](https://github.com/libyal/libvhdi/wiki/Building)
-
-## libvmdk
-See: [libvmdk: Building](https://github.com/libyal/libvmdk/wiki/Building)
-
-## libvshadow
-See: [libvshadow: Building](https://github.com/libyal/libvshadow/wiki/Building)
-
+Name | Download URL | Comments | Dependencies
+--- | --- | --- | --- 
+libbde | https://github.com/libyal/libbde | [Building](https://github.com/libyal/libbde/wiki/Building) | dokan
+libewf | https://github.com/libyal/libewf | [Building](https://github.com/libyal/libewf/wiki/Building) | dokan, zlib
+libfsntfs | https://github.com/libyal/libfsntfs | [Building](https://github.com/libyal/libfsntfs/wiki/Building) | 
+libqcow | https://github.com/libyal/libqcow | [Building](https://github.com/libyal/libqcow/wiki/Building) | dokan, zlib
+libsigscan | https://github.com/libyal/libsigscan | [Building](https://github.com/libyal/libsigscan/wiki/Building) |
+libsmdev | https://github.com/libyal/libsmdev | [Building](https://github.com/libyal/libsmdev/wiki/Building) |
+libsmraw | https://github.com/libyal/libsmraw | [Building](https://github.com/libyal/libsmraw/wiki/Building) | dokan
+libvhdi | https://github.com/libyal/libvhdi | [Building](https://github.com/libyal/libvhdi/wiki/Building) | dokan
+libvmdk | https://github.com/libyal/libvmdk | [Building](https://github.com/libyal/libvmdk/wiki/Building) | dokan, zlib
+libvshadow | https://github.com/libyal/libvshadow | [Building](https://github.com/libyal/libvshadow/wiki/Building) | dokan
 # Building
 dfVFS uses [Python distutils](http://docs.python.org/distutils/).
 
