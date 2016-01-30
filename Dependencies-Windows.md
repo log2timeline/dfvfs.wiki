@@ -29,6 +29,7 @@ The following instructions apply to the following dependencies:
 Name | Download URL | Comments | Dependencies
 --- | --- | --- | --- 
 construct | https://pypi.python.org/pypi/construct#downloads | latest 2.x version | six
+pycrypto | https://pypi.python.org/pypi/pycrypto#downloads | |
 six | https://pypi.python.org/pypi/six#downloads | |
 
 #### Building a MSI
@@ -75,6 +76,7 @@ libsmdev | https://github.com/libyal/libsmdev | |
 libsmraw | https://github.com/libyal/libsmraw | | dokan
 libvhdi | https://github.com/libyal/libvhdi | | dokan
 libvmdk | https://github.com/libyal/libvmdk | | dokan, zlib
+libvslvm | https://github.com/libyal/libvslvm | | dokan
 libvshadow | https://github.com/libyal/libvshadow | | dokan
 
 Install the following dependencies for building libyal:
