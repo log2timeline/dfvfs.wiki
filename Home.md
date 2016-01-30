@@ -61,7 +61,7 @@ For more information see:
 
 #### Encrypted stream file types
 
-* Upcoming
+* RC4
 
 #### Archive file types
 
