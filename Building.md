@@ -12,9 +12,10 @@ dfVFS depends on various other projects to provide format support. These current
 * Python 2.7 with built-in zlib, bzip2, tar support.
 * [six](https://pypi.python.org/pypi/six/)
 * [construct](http://construct.readthedocs.org/en/latest/)
-* [protobuf](https://code.google.com/p/protobuf/), used for serialization
+* [protobuf](https://github.com/google/protobuf), used for serialization
 * [The SleuthKit](http://www.sleuthkit.org/sleuthkit/index.php)
 * [pytsk](https://github.com/py4n6/pytsk)
+* [pycrypto](https://www.dlitz.net/software/pycrypto/)
 * Various libyal libraries:
   * [libbde](https://github.com/libyal/libbde)
   * [libewf](https://github.com/libyal/libewf)
@@ -26,6 +27,7 @@ dfVFS depends on various other projects to provide format support. These current
   * [libvhdi](https://github.com/libyal/libvhdi)
   * [libvmdk](https://github.com/libyal/libvmdk)
   * [libvshadow](https://github.com/libyal/libvshadow)
+  * [libvslvm](https://github.com/libyal/libvslvm)
 
 The check dependencies utility scripts provides an easy means to check if all dependencies are available.
 ```
