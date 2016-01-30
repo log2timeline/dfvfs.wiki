@@ -61,7 +61,7 @@ For more information see:
 
 #### Encrypted stream file types
 
-* RC4
+* RC4 (Requires: [pycrypto](https://www.dlitz.net/software/pycrypto/))
 
 #### Archive file types
 
