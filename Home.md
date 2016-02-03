@@ -33,6 +33,7 @@ For more information see:
 
 * APM (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 * BitLocker (BDE) (Requires: [libbde/pybde](https://github.com/libyal/libbde))
+  * AES-XTS variant not supported yet
 * GPT (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 * LVM (Requires: [libvslvm/pyvslvm](https://github.com/libyal/libvslvm))
   * Pending changes for single physical volume LVM support
