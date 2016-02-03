@@ -36,7 +36,7 @@ For more information see:
   * AES-XTS variant not supported yet
 * GPT (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 * LVM (Requires: [libvslvm/pyvslvm](https://github.com/libyal/libvslvm))
-  * Pending changes for single physical volume LVM support
+  * At the moment only single physical volume LVM support
 * MBR (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 * VSS (Requires: [libvshadow/pyvshadow](https://github.com/libyal/libvshadow))
 
