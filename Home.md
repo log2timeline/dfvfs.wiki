@@ -34,6 +34,8 @@ For more information see:
 * APM (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 * BitLocker (BDE) (Requires: [libbde/pybde](https://github.com/libyal/libbde))
 * GPT (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
+* LVM (Requires: [libvslvm/pyvslvm](https://github.com/libyal/libvslvm))
+  * Pending changes for single physical volume LVM support
 * MBR (Requires: [libtsk](https://github.com/sleuthkit/sleuthkit/)/[pytsk](https://github.com/py4n6/pytsk))
 * VSS (Requires: [libvshadow/pyvshadow](https://github.com/libyal/libvshadow))
 
@@ -65,6 +67,8 @@ For more information see:
 
 #### Archive file types
 
+* cpio
+  * Pending changes
 * tar
 * zip
 
