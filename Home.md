@@ -13,6 +13,7 @@ For more information see:
 * [Roadmap](https://github.com/log2timeline/dfvfs/wiki/Roadmap)
 
 ### Project status
+
 [Travis-CI](https://travis-ci.org/) | [AppVeyor](https://ci.appveyor.com) | [Coveralls](https://coveralls.io/)
 --- | --- | --- 
 [![build status](https://travis-ci.org/log2timeline/dfvfs.svg?branch=master)](https://travis-ci.org/log2timeline/dfvfs) | [![Build status](https://ci.appveyor.com/api/projects/status/4sgato5kv5puunaf?svg=true)](https://ci.appveyor.com/project/joachimmetz/dfvfs) | [![Coverage Status](https://coveralls.io/repos/log2timeline/dfvfs/badge.svg?branch=master)](https://coveralls.io/r/log2timeline/dfvfs?branch=master)
@@ -68,6 +69,9 @@ For more information see:
 
 #### Encrypted stream file types
 
+* AES-CBC, AES-CFB, AES-ECB, AES-OFB (Requires: [pycrypto](https://www.dlitz.net/software/pycrypto/))
+* Blowfish (Requires: [pycrypto](https://www.dlitz.net/software/pycrypto/))
+* DES3 (Requires: [pycrypto](https://www.dlitz.net/software/pycrypto/))
 * RC4 (Requires: [pycrypto](https://www.dlitz.net/software/pycrypto/))
 
 #### Archive file types
