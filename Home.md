@@ -26,9 +26,9 @@ For more information see:
 * Storage Media device (Requires: [libsmdev/pysmdev](https://github.com/libyal/libsmdev))
 * (split) Storage Media RAW (Requires: [libsmraw/pysmraw](https://github.com/libyal/libsmraw))
 * VHD (Requires: [libvhdi/pyvhdi](https://github.com/libyal/libvhdi))
+  * differential image support as of version 20160428
 * VMDK (Requires: [libvmdk/pyvmdk](https://github.com/libyal/libvmdk))
-
-**Note that at the moment differential images are not supported.**
+  * **Note that at the moment differential images are not supported.**
 
 #### Volume systems
 
