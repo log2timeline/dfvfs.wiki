@@ -23,13 +23,13 @@ For more information see:
 
 * EWF (EWF-E01, EWF-Ex01, EWF-S01) (Requires: [libewf/pyewf](https://github.com/libyal/libewf))
 * QCOW version 1, 2, 3 (Requires: [libqcow/pyqcow](https://github.com/libyal/libqcow))
-  * currently no differential images support
+  * currently no differential image support
 * Storage Media device (Requires: [libsmdev/pysmdev](https://github.com/libyal/libsmdev))
 * (split) Storage Media RAW (Requires: [libsmraw/pysmraw](https://github.com/libyal/libsmraw))
 * VHD (Requires: [libvhdi/pyvhdi](https://github.com/libyal/libvhdi))
   * differential image support as of version 20160428
 * VMDK (Requires: [libvmdk/pyvmdk](https://github.com/libyal/libvmdk))
-  * currently no differential images support
+  * currently no differential image support
 
 #### Volume systems
 
