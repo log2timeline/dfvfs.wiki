@@ -50,11 +50,6 @@ Make sure the necessary building tools and development packages are installed on
 
 To build dfvfs with Microsoft Visual Studio you'll need to install Microsoft Visual Studio 2008 (or later). The express version or [Microsoft Visual C++ Compiler for Python 2.7](http://www.microsoft.com/en-us/download/details.aspx?id=44266) is sufficient. Note that if you want to build a 64-bit version with the express version you'll need at least 2010.
 
-First create a build root directory:
-```
-C:\dfvfs-build\
-```
-
 ### Python modules
 
 The following instructions apply to the following dependencies:
@@ -138,7 +133,7 @@ tar xfv libqcow-alpha-20150105.tar.gz
 
 Open the Microsoft Visual Studio 2008 solution file:
 ```
-C:\plaso-build\libqcow-20150105\msvcspp\libqcow.sln
+libqcow-20150105\msvcspp\libqcow.sln
 ```
 
 Build the solution.
