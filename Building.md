@@ -1,4 +1,5 @@
 # Introduction
+
 The dfVFS source code build using [Python distutils](http://docs.python.org/distutils/), which support building a MSI and RPM.
 
 Or directly packaged with different package managers:
@@ -7,12 +8,12 @@ Or directly packaged with different package managers:
 * Using Mac OS X package tools (PKG)
 
 # Dependencies
+
 dfVFS depends on various other projects to provide format support. These currently are:
 
 * Python 2.7 with built-in zlib, bzip2, tar support.
 * [six](https://pypi.python.org/pypi/six/)
 * [construct](http://construct.readthedocs.org/en/latest/)
-* [protobuf](https://github.com/google/protobuf), used for serialization
 * [The SleuthKit](http://www.sleuthkit.org/sleuthkit/index.php)
 * [pytsk](https://github.com/py4n6/pytsk)
 * [pycrypto](https://www.dlitz.net/software/pycrypto/)
@@ -20,6 +21,7 @@ dfVFS depends on various other projects to provide format support. These current
   * [libbde](https://github.com/libyal/libbde)
   * [libewf](https://github.com/libyal/libewf)
   * [libfsntfs](https://github.com/libyal/libfsntfs)
+  * [libfwnt](https://github.com/libyal/libfwnt)
   * [libqcow](https://github.com/libyal/libqcow)
   * [libsigscan](https://github.com/libyal/libsigscan)
   * [libsmdev](https://github.com/libyal/libsmdev)
@@ -37,8 +39,7 @@ python utils/check_dependencies.py
 ```
 Checking availability and versions of dfVFS dependencies.
 [OK]		six version: 1.2.0
-[OK]		construct version: 2.5.1
-[OK]		google.protobuf
+[OK]		construct version: 2.5.2
 [OK]		SleuthKit version: 4.1.3
 [OK]		pytsk3 version: 20140217
 [OK]		libbde (pybde) version: 20140531
@@ -55,23 +56,25 @@ Checking availability and versions of dfVFS dependencies.
 Check if the [l2tbinaries](https://github.com/log2timeline/l2tbinaries) project already provide a pre-built version of the dependency. If not try your luck with the build instructions mentioned in the following sections.
 
 ## six
+
 See [plaso's build instructions](https://github.com/log2timeline/plaso/wiki) on how to build and install six.
 
 ## construct
+
 See [plaso's build instructions](https://github.com/log2timeline/plaso/wiki) on how to build and install construct.
 
-## protobuf
-See [plaso's build instructions](https://github.com/log2timeline/plaso/wiki) on how to build and install libprotobuf and Python-bindings.
-
 ## SleuthKit
+
 The SleuthKit will be build for use in pytsk.
 
 See: [pytsk: Building the SleuthKit from source](https://github.com/py4n6/pytsk/wiki/Building-SleuthKit)
 
 ## pytsk
+
 See: [pytsk: Building](https://github.com/py4n6/pytsk/wiki/Building)
 
 ## libyal
+
 The following instructions apply to the following dependencies:
 
 Name | Download URL | Comments | Dependencies
@@ -79,6 +82,7 @@ Name | Download URL | Comments | Dependencies
 libbde | https://github.com/libyal/libbde | [Building](https://github.com/libyal/libbde/wiki/Building) | dokan
 libewf | https://github.com/libyal/libewf | [Building](https://github.com/libyal/libewf/wiki/Building) | dokan, zlib
 libfsntfs | https://github.com/libyal/libfsntfs | [Building](https://github.com/libyal/libfsntfs/wiki/Building) | 
+libfwnt | https://github.com/libyal/libfwnt | [Building](https://github.com/libyal/libfwnt/wiki/Building) | 
 libqcow | https://github.com/libyal/libqcow | [Building](https://github.com/libyal/libqcow/wiki/Building) | dokan, zlib
 libsigscan | https://github.com/libyal/libsigscan | [Building](https://github.com/libyal/libsigscan/wiki/Building) |
 libsmdev | https://github.com/libyal/libsmdev | [Building](https://github.com/libyal/libsmdev/wiki/Building) |
@@ -86,7 +90,9 @@ libsmraw | https://github.com/libyal/libsmraw | [Building](https://github.com/li
 libvhdi | https://github.com/libyal/libvhdi | [Building](https://github.com/libyal/libvhdi/wiki/Building) | dokan
 libvmdk | https://github.com/libyal/libvmdk | [Building](https://github.com/libyal/libvmdk/wiki/Building) | dokan, zlib
 libvshadow | https://github.com/libyal/libvshadow | [Building](https://github.com/libyal/libvshadow/wiki/Building) | dokan
+
 # Building
+
 dfVFS uses [Python distutils](http://docs.python.org/distutils/).
 
 You can obtain dfvfs by checking the source out of git repository:
@@ -112,6 +118,7 @@ sudo python setup.py install
 On Windows sudo is not available so run the command without it but make sure you can write to the Python site-packages (or equivalent) directory. On Windows it might be easier to build and install a MSI package.
 
 ## Building a distributable source package
+
 To build a distributable source package run:
 ```
 python setup.py sdist
@@ -123,6 +130,7 @@ dist/dfvfs-20140102.tar.gz
 ```
 
 ## Building a MSI package
+
 To build a msi package run:
 ```
 python setup.py bdist_msi
@@ -134,6 +142,7 @@ dist\dfvfs-20140102.1.win32-py2.7.msi
 ```
 
 ## Building a RPM package
+
 To build a rpm package run:
 ```
 python setup.py bdist_rpm
@@ -150,6 +159,7 @@ sudo rpm -ivh dist/dfvfs-20140102-1.noarch.rpm
 ```
 
 # Using Debian package tools (DEB)
+
 Distutils has no build-in support for building dpkg (deb) packages.
 
 To build a dpkg package run:
@@ -171,6 +181,7 @@ sudo dpkg -i python-dfvfs_20140102-1_all.deb
 ```
 
 # Using Mac OS X package tools (PKG)
+
 pkgbuild can be used to create a Mac OS X package.
 
 The following instructions show how to build dfvfs.pkg and dfvfs.dmg from the command line.
