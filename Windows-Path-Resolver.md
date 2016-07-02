@@ -2,15 +2,15 @@ dfVFS provides a Windows path resolver helper to resolve various forms Windows u
 
 | **Description** | **Example** |
 | --- | --- |
-| Volume 'absolute' path | C:\Windows\System32\icardres.dll |
-| Local 'absolute' path | \Windows\System32\Drivers\acpiex.sys |
-| Local 'relative' path | System32\Drivers\acpiex.sys |
-| Path with environment variable | %systemroot%\system32\svchost.exe |
-| Short name volume 'absolute' path | C:\PROGRA~1\COMMON~1\MICROS~1\DW\DW20.EXE |
-| | \SystemRoot\System32\drivers\1394ohci.sys |
-| | $(runtime.system32)\winhttp.dll |
-| | \??\C:\WINDOWS\Microsoft.NET\Framework\v1.1.4322\ngen.exe |
-| | SYSVOL\Windows\System32\wbem\WmiPrvSE.exe |
+| Volume 'absolute' path | `C:\Windows\System32\icardres.dll` |
+| Local 'absolute' path | `\Windows\System32\Drivers\acpiex.sys` |
+| Local 'relative' path | `System32\Drivers\acpiex.sys` |
+| Path with environment variable | `%systemroot%\system32\svchost.exe` |
+| Short name volume 'absolute' path | `C:\PROGRA~1\COMMON~1\MICROS~1\DW\DW20.EXE` |
+| | `\SystemRoot\System32\drivers\1394ohci.sys` |
+| | `$(runtime.system32)\winhttp.dll` |
+| | `\??\C:\WINDOWS\Microsoft.NET\Framework\v1.1.4322\ngen.exe` |
+| | `SYSVOL\Windows\System32\wbem\WmiPrvSE.exe` |
 
 The Windows path resolver helper can be found in:
 ```
