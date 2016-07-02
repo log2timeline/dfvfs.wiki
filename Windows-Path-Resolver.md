@@ -24,12 +24,12 @@ dfvfs/helpers/windows_path_resolver.py
 | Device path | `\\.\PhysicalDrive0` |
 | Volume device path | `\\.\C:` |
 | Volume file system path | `\\.\C:\` |
-| Volume path | \DEVICE\HARDDISKVOLUME2 |
+| Volume path | `\DEVICE\HARDDISKVOLUME2` |
 | Extended-length path | `\\?\C:\directory\file.txt` |
 | Extended-length UNC path | `\\?\UNC\server\share\directory\file.txt` |
-| Local 'absolute' path | \directory\file.txt <br> \directory\\file.txt |
-| Local 'relative' path | directory\file.txt <br> ..\directory\file.txt <br> .\directory\file.txt |
-| Volume 'absolute' path | C:\directory\file.txt |
-| Volume 'relative' path | C:directory\file.txt |
+| Local 'absolute' path | `\directory\file.txt` <br> `\directory\\file.txt` |
+| Local 'relative' path | `directory\file.txt` <br> `..\directory\file.txt` <br> `.\directory\file.txt` |
+| Volume 'absolute' path | `C:\directory\file.txt` |
+| Volume 'relative' path | `C:directory\file.txt` |
 | UNC path | `\\server\share\directory\file.txt` |
-| Path with environment variable | %SystemRoot%\file.txt |
+| Path with environment variable | `%SystemRoot%\file.txt` |
