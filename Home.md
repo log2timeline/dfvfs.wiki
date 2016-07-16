@@ -8,6 +8,7 @@ dfVFS is currently implemented as a Python module. A packaged version can be fou
 
 For more information see:
 
+* [Getting Started](https://github.com/log2timeline/dfvfs/wiki/Getting-started)
 * [How to build from source](https://github.com/log2timeline/dfvfs/wiki/Building)
 * [Downloads](https://github.com/log2timeline/dfvfs/releases)
 * [Roadmap](https://github.com/log2timeline/dfvfs/wiki/Roadmap)
