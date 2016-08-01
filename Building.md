@@ -21,6 +21,7 @@ dfVFS depends on various other projects to provide format support. These current
   * [libbde](https://github.com/libyal/libbde)
   * [libewf](https://github.com/libyal/libewf)
   * [libfsntfs](https://github.com/libyal/libfsntfs)
+  * [libfvde](https://github.com/libyal/libfvde)
   * [libfwnt](https://github.com/libyal/libfwnt)
   * [libqcow](https://github.com/libyal/libqcow)
   * [libsigscan](https://github.com/libyal/libsigscan)
