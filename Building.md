@@ -83,6 +83,7 @@ Name | Download URL | Comments | Dependencies
 libbde | https://github.com/libyal/libbde | [Building](https://github.com/libyal/libbde/wiki/Building) | dokan
 libewf | https://github.com/libyal/libewf | [Building](https://github.com/libyal/libewf/wiki/Building) | dokan, zlib
 libfsntfs | https://github.com/libyal/libfsntfs | [Building](https://github.com/libyal/libfsntfs/wiki/Building) | 
+libfvde | https://github.com/libyal/libfvde | [Building](https://github.com/libyal/libfvde/wiki/Building) | dokan, zlib
 libfwnt | https://github.com/libyal/libfwnt | [Building](https://github.com/libyal/libfwnt/wiki/Building) | 
 libqcow | https://github.com/libyal/libqcow | [Building](https://github.com/libyal/libqcow/wiki/Building) | dokan, zlib
 libsigscan | https://github.com/libyal/libsigscan | [Building](https://github.com/libyal/libsigscan/wiki/Building) |
