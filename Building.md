@@ -14,8 +14,7 @@ dfVFS depends on various other projects to provide format support. These current
 * Python 2.7 with built-in zlib, bzip2, tar support.
 * [six](https://pypi.python.org/pypi/six/)
 * [construct](http://construct.readthedocs.org/en/latest/)
-* [The SleuthKit](http://www.sleuthkit.org/sleuthkit/index.php)
-* [pytsk](https://github.com/py4n6/pytsk)
+* [pytsk](https://github.com/py4n6/pytsk), which wraps [The SleuthKit](http://www.sleuthkit.org/sleuthkit/index.php)
 * [pycrypto](https://www.dlitz.net/software/pycrypto/)
 * Various libyal libraries:
   * [libbde](https://github.com/libyal/libbde)
@@ -64,13 +63,7 @@ See [plaso's build instructions](https://github.com/log2timeline/plaso/wiki) on 
 
 See [plaso's build instructions](https://github.com/log2timeline/plaso/wiki) on how to build and install construct.
 
-## SleuthKit
-
-The SleuthKit will be build for use in pytsk.
-
-See: [pytsk: Building the SleuthKit from source](https://github.com/py4n6/pytsk/wiki/Building-SleuthKit)
-
-## pytsk
+## pytsk and SleuthKit
 
 See: [pytsk: Building](https://github.com/py4n6/pytsk/wiki/Building)
 
