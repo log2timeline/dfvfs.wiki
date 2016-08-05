@@ -100,6 +100,7 @@ Name | Download URL | Comments | Dependencies
 libbde | https://github.com/libyal/libbde | | dokan
 libewf | https://github.com/libyal/libewf | | dokan, zlib
 libfsntfs | https://github.com/libyal/libfsntfs | | 
+libfvde | https://github.com/libyal/libfvde | | dokan, zlib
 libfwnt | https://github.com/libyal/libfwnt | | 
 libqcow | https://github.com/libyal/libqcow | | dokan, zlib
 libsigscan | https://github.com/libyal/libsigscan | |
