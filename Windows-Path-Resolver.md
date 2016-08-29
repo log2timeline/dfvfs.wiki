@@ -33,3 +33,4 @@ dfvfs/helpers/windows_path_resolver.py
 | Volume 'relative' path | `C:directory\file.txt` |
 | UNC path | `\\server\share\directory\file.txt` |
 | Path with environment variable | `%SystemRoot%\file.txt` |
+| | C:\WINDOWS\PCHealth\HelpCtr\Binaries\HelpCtr.exe\1 |
