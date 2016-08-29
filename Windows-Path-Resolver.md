@@ -33,4 +33,4 @@ dfvfs/helpers/windows_path_resolver.py
 | Volume 'relative' path | `C:directory\file.txt` |
 | UNC path | `\\server\share\directory\file.txt` |
 | Path with environment variable | `%SystemRoot%\file.txt` |
-| Path with trailing number | `C:\WINDOWS\PCHealth\HelpCtr\Binaries\HelpCtr.exe\1` |
+| Path with trailing number to indicate a resource inside PE/COFF | `C:\WINDOWS\PCHealth\HelpCtr\Binaries\HelpCtr.exe\1` |
