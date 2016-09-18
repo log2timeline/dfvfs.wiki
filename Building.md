@@ -6,6 +6,7 @@ Or directly packaged with different package managers:
 
 * Using Debian package tools (DEB)
 * Using Mac OS X package tools (PKG)
+* Using Python pip
 
 # Dependencies
 
@@ -204,4 +205,16 @@ pkgbuild --root $PWD/tmp --identifier com.github.log2timeline.dfvfs --version <v
 To create a distributable disk image:
 ```
 hdiutil create ../dfvfs-<version>.dmg -srcfolder ../dfvfs-<version>.pkg -fs HFS+
+```
+
+# Using Python pip
+
+**Note that using pip outside virtualenv is not recommended since it ignores your systems package manager.**
+
+To install dfvfs using pip run:
+```
+pip install --upgrade pip
+curl -O https://raw.githubusercontent.com/log2timeline/dfvfs/master/requirements.txt
+pip install -r requirements.txt
+pip install dfvfs
 ```
