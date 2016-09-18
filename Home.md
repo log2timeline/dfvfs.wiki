@@ -59,9 +59,7 @@ For more information see:
 * bzip2
 * gzip
 * lzma
-  * Pending changes
 * xz
-  * Pending changes
 * zlib (both zlib-DEFLATE and raw-DEFLATE)
 
 #### Encoded stream file types
