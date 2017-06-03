@@ -15,9 +15,9 @@ For more information see:
 
 ### Project status
 
-[Travis-CI](https://travis-ci.org/) | [AppVeyor](https://ci.appveyor.com) | [Coveralls](https://coveralls.io/)
---- | --- | --- 
-[![build status](https://travis-ci.org/log2timeline/dfvfs.svg?branch=master)](https://travis-ci.org/log2timeline/dfvfs) | [![Build status](https://ci.appveyor.com/api/projects/status/4sgato5kv5puunaf?svg=true)](https://ci.appveyor.com/project/joachimmetz/dfvfs) | [![Coverage Status](https://coveralls.io/repos/log2timeline/dfvfs/badge.svg?branch=master)](https://coveralls.io/r/log2timeline/dfvfs?branch=master)
+[Travis-CI](https://travis-ci.org/) | [AppVeyor](https://ci.appveyor.com) | [Coveralls](https://coveralls.io/) | [PyPI](https://pypi.python.org/pypi)
+--- | --- | --- | --- 
+[![build status](https://travis-ci.org/log2timeline/dfvfs.svg?branch=master)](https://travis-ci.org/log2timeline/dfvfs) | [![Build status](https://ci.appveyor.com/api/projects/status/4sgato5kv5puunaf?svg=true)](https://ci.appveyor.com/project/joachimmetz/dfvfs) | [![Coverage Status](https://coveralls.io/repos/log2timeline/dfvfs/badge.svg?branch=master)](https://coveralls.io/r/log2timeline/dfvfs?branch=master) | [![PyPI version](https://badge.fury.io/py/dfvfs.svg)](https://badge.fury.io/py/dfvfs)
 
 ### Supported Formats
 #### Storage media types
