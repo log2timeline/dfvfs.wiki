@@ -29,7 +29,7 @@ from dfvfs.lib import definitions
 from dfvfs.path import factory
 from dfvfs.resolver import resolver
 
-location = u'image.qcow2'
+location = 'image.qcow2'
 range_offset = 63 * 512
 range_size = 16755732 * 512
 
@@ -48,12 +48,12 @@ from dfvfs.lib import definitions
 from dfvfs.path import factory
 from dfvfs.resolver import resolver
 
-location = u'image.qcow2'
+location = 'image.qcow2'
 
 os_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_OS, location=location)
 qcow_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_QCOW, parent=os_path_spec)
-tsk_partition_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_TSK_PARTITION, location=u'/p1', parent=qcow_path_spec)
-tsk_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_TSK, location=u'/', parent=tsk_partition_path_spec)
+tsk_partition_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_TSK_PARTITION, location='/p1', parent=qcow_path_spec)
+tsk_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_TSK, location='/', parent=tsk_partition_path_spec)
 
 file_entry = resolver.Resolver.OpenFileEntry(tsk_path_spec)
 ```
@@ -72,8 +72,8 @@ from dfvfs.lib import definitions
 from dfvfs.path import factory
 from dfvfs.resolver import resolver
 
-image_location = u'image.E01'
-file_location = u'/Users/MyUser/AppData/Local/Microsoft/Office/15.0/OfficeFileCache/MyFile.txt'
+image_location = 'image.E01'
+file_location = '/Users/MyUser/AppData/Local/Microsoft/Office/15.0/OfficeFileCache/MyFile.txt'
 
 os_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_OS, location=image_location)
 ewf_path_spec = factory.Factory.NewPathSpec(definitions.TYPE_INDICATOR_EWF, parent=os_path_spec)
@@ -83,5 +83,5 @@ file_entry = resolver.Resolver.OpenFileEntry(tsk_path_spec)
 
 stat_object = file_entry.GetStat()
 
-print(u'Inode: {0:d}'.format(stat_object.ino))
+print('Inode: {0:d}'.format(stat_object.ino))
 ```
