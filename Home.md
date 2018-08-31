@@ -17,7 +17,7 @@ For more information see:
 
 [Travis-CI](https://travis-ci.org/) | [AppVeyor](https://ci.appveyor.com) | [Codecov](https://codecov.io/) | [PyPI](https://pypi.python.org/pypi)
 --- | --- | --- | --- 
-[![build status](https://travis-ci.org/log2timeline/dfvfs.svg?branch=master)](https://travis-ci.org/log2timeline/dfvfs) | [![Build status](https://ci.appveyor.com/api/projects/status/4sgato5kv5puunaf?svg=true)](https://ci.appveyor.com/project/joachimmetz/dfvfs) | [![codecov](https://codecov.io/gh/log2timeline/dfvfs/branch/master/graph/badge.svg)](https://codecov.io/gh/log2timeline/dfvfs) | [![PyPI version](https://badge.fury.io/py/dfvfs.svg)](https://badge.fury.io/py/dfvfs)
+[![build status](https://travis-ci.org/log2timeline/dfvfs.svg?branch=master)](https://travis-ci.org/log2timeline/dfvfs) | [![Build status](https://ci.appveyor.com/api/projects/status/800yjlfrkad6n21f/branch/master?svg=true)](https://ci.appveyor.com/project/Log2timeline/dfvfs/branch/master) | [![codecov](https://codecov.io/gh/log2timeline/dfvfs/branch/master/graph/badge.svg)](https://codecov.io/gh/log2timeline/dfvfs) | [![PyPI version](https://badge.fury.io/py/dfvfs.svg)](https://badge.fury.io/py/dfvfs)
 
 ### Supported Formats
 #### Storage media types
