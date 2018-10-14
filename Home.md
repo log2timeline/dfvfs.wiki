@@ -20,6 +20,9 @@ For more information see:
 [![build status](https://travis-ci.org/log2timeline/dfvfs.svg?branch=master)](https://travis-ci.org/log2timeline/dfvfs) | [![Build status](https://ci.appveyor.com/api/projects/status/800yjlfrkad6n21f/branch/master?svg=true)](https://ci.appveyor.com/project/Log2timeline/dfvfs/branch/master) | [![codecov](https://codecov.io/gh/log2timeline/dfvfs/branch/master/graph/badge.svg)](https://codecov.io/gh/log2timeline/dfvfs) | [![PyPI version](https://badge.fury.io/py/dfvfs.svg)](https://badge.fury.io/py/dfvfs)
 
 ### Supported Formats
+
+The information below is based of version 20180831
+
 #### Storage media types
 
 * EWF (EWF-E01, EWF-Ex01, EWF-S01) (Requires: [libewf/pyewf](https://github.com/libyal/libewf))
