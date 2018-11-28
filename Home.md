@@ -21,7 +21,7 @@ For more information see:
 
 ### Supported Formats
 
-The information below is based of version 20180831
+The information below is based of version 20181124
 
 #### Storage media types
 
