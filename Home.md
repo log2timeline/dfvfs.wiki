@@ -31,7 +31,7 @@ The information below is based of version 20180831
 * Storage Media device (Requires: [libsmdev/pysmdev](https://github.com/libyal/libsmdev))
 * (split) Storage Media RAW (Requires: [libsmraw/pysmraw](https://github.com/libyal/libsmraw))
 * VHD (Requires: [libvhdi/pyvhdi](https://github.com/libyal/libvhdi))
-  * differential image support as of version 20160428
+  * differential image support as of dfVFS 20160428
 * VMDK (Requires: [libvmdk/pyvmdk](https://github.com/libyal/libvmdk))
   * currently no differential image support
 
