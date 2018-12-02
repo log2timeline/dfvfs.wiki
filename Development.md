@@ -26,6 +26,8 @@ First let's start with the initial boiler plate:
 """Script to recursively calculate a message digest hash for every file."""
 
 from __future__ import print_function
+from __future__ import unicode_literals
+
 # TODO: add imports here.
 import sys
 
@@ -37,7 +39,7 @@ def Main():
   """The main program function.
 
   Returns:
-    A boolean containing True if successful or False if not.
+    bool: True if successful or False if not.
   """
   # TODO: add main program logic here.
 
@@ -79,10 +81,10 @@ And to the Main function add code that sets:
   options = argument_parser.parse_args()
 
   if not options.source:
-    print(u'Source value is missing.')
-    print(u'')
+    print('Source value is missing.')
+    print('')
     argument_parser.print_help()
-    print(u'')
+    print('')
     return False
 ```
 
@@ -101,7 +103,7 @@ And to the Main function add code that sets:
 
 ```
   logging.basicConfig(
-      level=logging.INFO, format=u'[%(levelname)s] %(message)s')
+      level=logging.INFO, format='[%(levelname)s] %(message)s')
 ```
 
 ## The recursive hasher class
@@ -116,7 +118,7 @@ from dfvfs.helpers import volume_scanner
 And the recursive hasher class:
 ```
 class RecursiveHasher(volume_scanner.VolumeScanner):
-  """Class that recursively calculates message digest hashes of files."""
+  """Recursively calculates message digest hashes of data streams."""
 ```
 
 The `VolumeScanner` helper class provides common function to scan for various volume formats in storage media images and devices. A `VolumeScannerMediator` can be used to obtain additional information necessary for the volume detection, e.g. prompting the user for an encryption passphrase.
@@ -144,9 +146,9 @@ The volume scanner, which is uses the source scanner, will determine:
 
 To recursively calculate message digest hashes we add several class methods to the RecursiveHasher class, namely:
 
-* `CalculateHashes`; which will take the base path specification and recursively calculate message digest hashes;
+* `CalculateHashes`; which will take the (base) path specifications and recursively calculate message digest hashes;
 * `_CalculateHashesFileEntry`; which will take a dfVFS file entry object and recursively calculate message digest hashes;
-* `_CalculateHashFileEntry`; which will take a dfVFS file entry object and calculates a MD5 (message digest) hash of the corresponding file data.
+* `_CalculateHashDataStream`; which will take a dfVFS file entry object and calculates a SHA256 (message digest) hash of the corresponding data stream.
 
 In the `CalculateHashes` method the dfVFS resolver is used to resolve a path specification into a file system and file entry object.
 
@@ -158,27 +160,24 @@ Add the necessary import:
 from dfvfs.resolver import resolver
 ```
 
-Add a class method to recursively calculate the message digest hashes given a base path specification.
+Add a class method to recursively calculate the message digest hashes given (base) path specifications.
 ```
   def CalculateHashes(self, base_path_specs, output_writer):
     """Recursive calculates hashes starting with the base path specification.
 
     Args:
-      base_path_specs: a list of source path specification (instances
-                       of dfvfs.PathSpec).
-      output_writer: the output writer (instance of StdoutWriter).
+      base_path_specs (list[dfvfs.PathSpec]): source path specification.
+      output_writer (StdoutWriter): output writer.
     """
     for base_path_spec in base_path_specs:
       file_system = resolver.Resolver.OpenFileSystem(base_path_spec)
       file_entry = resolver.Resolver.OpenFileEntry(base_path_spec)
       if file_entry is None:
-        logging.warning(
-            u'Unable to open base path specification:\n{0:s}'.format(
-                base_path_spec.comparable))
+        logging.warning('Unable to open base path specification:\n{0:s}'.format(
+            base_path_spec.comparable))
         continue
 
-      self._CalculateHashesFileEntry(
-          file_system, file_entry, u'', output_writer)
+      self._CalculateHashesFileEntry(file_system, file_entry, '', output_writer)
 ```
 
 Add a class method to recursively calculate the message digest hashes given a file entry object.
@@ -188,18 +187,20 @@ Add a class method to recursively calculate the message digest hashes given a fi
     """Recursive calculates hashes starting with the file entry.
 
     Args:
-      file_system: the file system (instance of dfvfs.FileSystem).
-      file_entry: the file entry (instance of dfvfs.FileEntry).
-      parent_full_path: the full path of the parent file entry.
-      output_writer: the output writer (instance of StdoutWriter).
+      file_system (dfvfs.FileSystem): file system.
+      file_entry (dfvfs.FileEntry): file entry.
+      parent_full_path (str): full path of the parent file entry.
+      output_writer (StdoutWriter): output writer.
     """
     # Since every file system implementation can have their own path
     # segment separator we are using JoinPath to be platform and file system
     # type independent.
     full_path = file_system.JoinPath([parent_full_path, file_entry.name])
-    if file_entry.IsFile():
-      hash_value = self._CalculateHashFileEntry(file_entry)
-      output_writer.WriteFileHash(full_path, hash_value)
+    for data_stream in file_entry.data_streams:
+      hash_value = self._CalculateHashDataStream(file_entry, data_stream.name)
+      display_path = self._GetDisplayPath(
+          file_entry.path_spec, full_path, data_stream.name)
+      output_writer.WriteFileHash(display_path, hash_value or 'N/A')
 
     for sub_file_entry in file_entry.sub_file_entries:
       self._CalculateHashesFileEntry(
@@ -219,24 +220,76 @@ Add a class constant to define the read buffer size:
 
 In the `_CalculateHashFileEntry` method the file-like object is obtained from the file entry object by calling it's GetFileObject method. Note that the file-like is opened on return and that an explicit close of the file-like object removes it from the resolver cache (if used).
 
-Add a class method to calculate the MD5 message digest hash given a file entry object.
+Add a class method to calculate the SHA256 message digest hash given a file entry object and data stream name.
 ```
-  def _CalculateHashFileEntry(self, file_entry):
+  def _CalculateHashDataStream(self, file_entry, data_stream_name):
     """Calculates a message digest hash of the data of the file entry.
 
     Args:
-      file_entry: the file entry (instance of dfvfs.FileEntry).
+      file_entry (dfvfs.FileEntry): file entry.
+      data_stream_name (str): name of the data stream.
+
+    Returns:
+      bytes: digest hash or None.
     """
-    hash_context = hashlib.md5()
-    file_object = file_entry.GetFileObject()
+    hash_context = hashlib.sha256()
 
-    data = file_object.read(self._READ_BUFFER_SIZE)
-    while data:
-      hash_context.update(data)
+    try:
+      file_object = file_entry.GetFileObject(data_stream_name=data_stream_name)
+    except IOError as exception:
+      logging.warning((
+          'Unable to open path specification:\n{0:s}'
+          'with error: {1!s}').format(
+              file_entry.path_spec.comparable, exception))
+      return None
+
+    if not file_object:
+      return None
+
+    try:
       data = file_object.read(self._READ_BUFFER_SIZE)
+      while data:
+        hash_context.update(data)
+        data = file_object.read(self._READ_BUFFER_SIZE)
+    except IOError as exception:
+      logging.warning((
+          'Unable to read from path specification:\n{0:s}'
+          'with error: {1!s}').format(
+              file_entry.path_spec.comparable, exception))
+      return None
 
-    file_object.close()
+    finally:
+      file_object.close()
+
     return hash_context.hexdigest()
+```
+
+Utility function to format the file paths more human readable:
+```
+  def _GetDisplayPath(self, path_spec, full_path, data_stream_name):
+    """Retrieves a path to display.
+
+    Args:
+      path_spec (dfvfs.PathSpec): path specification of the file entry.
+      full_path (str): full path of the file entry.
+      data_stream_name (str): name of the data stream.
+
+    Returns:
+      str: path to display.
+    """
+    display_path = ''
+
+    if path_spec.HasParent():
+      parent_path_spec = path_spec.parent
+      if parent_path_spec and parent_path_spec.type_indicator == (
+          dfvfs_definitions.TYPE_INDICATOR_TSK_PARTITION):
+        display_path = ''.join([display_path, parent_path_spec.location])
+
+    display_path = ''.join([display_path, full_path])
+    if data_stream_name:
+      display_path = ':'.join([display_path, data_stream_name])
+
+    return display_path
 ```
 
 ## The stdout output writer class
@@ -244,29 +297,28 @@ Add a class method to calculate the MD5 message digest hash given a file entry o
 To abstract the output writing we define an output writer class. In this example we only show the stdout output writer but the abstraction allows to easily implement support writing to e.g. a SQLite database.
 
 ```
-class StdoutWriter(object):
-  """Class that defines a stdout output writer."""
-
-  def Open(self):
-    """Opens the output writer object.
-
-    Returns:
-      A boolean containing True if successful or False if not.
-    """
-    return True
+class StdoutWriter(OutputWriter):
+  """Output writer that writes to stdout."""
 
   def Close(self):
     """Closes the output writer object."""
     pass
 
+  def Open(self):
+    """Opens the output writer object."""
+    pass
+
   def WriteFileHash(self, path, hash_value):
-    """Writes the file path and hash value to stdout.
+    """Writes the file path and hash to stdout.
 
     Args:
-      path: the path of the file.
-      hash_value: the message digest hash calculated over the file data.
+      path (str): path of the file.
+      hash_value (str): message digest hash calculated over the file data.
     """
-    print(u'{0:s}\t{1:s}'.format(hash_value, path))
+    string = '{0:s}\t{1:s}'.format(hash_value, path)
+
+    encoded_string = self._EncodeString(string)
+    print(encoded_string)
 ```
 
 ## Connecting the dots
@@ -277,26 +329,37 @@ What remains now is to connect the dots and add the program logic to the Main fu
   output_writer = StdoutWriter()
 
   if not output_writer.Open():
-    print(u'Unable to open output writer.')
-    print(u'')
+    print('Unable to open output writer.')
+    print('')
     return False
 
   return_value = True
-  recursive_hasher = RecursiveHasher()
+  mediator = command_line.CLIVolumeScannerMediator()
+  recursive_hasher = RecursiveHasher(mediator=mediator)
 
   try:
-    base_path_spec = recursive_hasher.GetBasePathSpec(options.source)
+    base_path_specs = recursive_hasher.GetBasePathSpecs(options.source)
+    if not base_path_specs:
+      print('No supported file system found in source.')
+      print('')
+      return False
 
-    recursive_hasher.CalculateHashes(base_path_spec, output_writer)
+    recursive_hasher.CalculateHashes(base_path_specs, output_writer)
 
-    print(u'')
-    print(u'Completed.')
+    print('')
+    print('Completed.')
 
-  except KeyboardInterrupt:
+  except errors.ScannerError as exception:
     return_value = False
 
-    print(u'')
-    print(u'Aborted by user.')
+    print('')
+    print('[ERROR] {0!s}'.format(exception))
+
+  except errors.UserAbort as exception:
+    return_value = False
+
+    print('')
+    print('Aborted.')
 
   output_writer.Close()
 
