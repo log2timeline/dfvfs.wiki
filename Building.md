@@ -14,7 +14,6 @@ dfVFS depends on various other projects to provide format support. These current
 
 * Python 2.7 with built-in zlib, bzip2, tar support.
 * [six](https://pypi.python.org/pypi/six/)
-* [construct](http://construct.readthedocs.org/en/latest/)
 * [pytsk](https://github.com/py4n6/pytsk), which wraps [The SleuthKit](http://www.sleuthkit.org/sleuthkit/index.php)
 * [pycrypto](https://www.dlitz.net/software/pycrypto/)
 * Various libyal libraries:
