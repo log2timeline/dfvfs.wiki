@@ -22,8 +22,6 @@ PYTHONPATH=. python tools/update.py --preset dfvfs
 
 ### pip
 
-**Note that dfVFS releases via pip are intended for development use only**
-
 **Note that using pip outside virtualenv is not recommended since it ignores your systems package manager if you aren't comfortable debugging package installation issues, this is not the option for you.**
 
 Create and activate a virtualenv:
