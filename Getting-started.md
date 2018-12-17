@@ -6,7 +6,7 @@ Check if the [l2tbinaries](https://github.com/log2timeline/l2tbinaries) project 
 
 ### MacOS
 
-The [l2tbinaries](https://github.com/log2timeline/l2tbinaries) contains the necessary packages for running plaso. l2tbinaries provides the following branches:
+The [l2tbinaries](https://github.com/log2timeline/l2tbinaries) contains the necessary packages for running dfVFS. l2tbinaries provides the following branches:
 
 * master; branch intended for the "packaged release" of dfVFS and dependencies;
 * dev; branch intended for the "development release" of dfVFS;
