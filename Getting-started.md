@@ -2,7 +2,7 @@ Getting started with dfVFS can look challenging at first. This page describes so
 
 ## I just want to use dfVFS 
 
-Check if the [l2tbinaries](https://github.com/log2timeline/l2tbinaries) project already provide a pre-built version of the dependency. If not try your luck with the [build instructions](https://github.com/log2timeline/dfvfs/wiki/Building).
+Check the platform specific instructions below. If there are instructions for your platform, you can try your luck with the [build instructions](https://github.com/log2timeline/dfvfs/wiki/Building).
 
 ### MacOS
 
