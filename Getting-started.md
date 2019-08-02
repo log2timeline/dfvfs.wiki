@@ -42,7 +42,7 @@ To deactivate the virtualenv run:
 deactivate
 ```
 
-### Ubuntu 14.04, 16.04 or 18.04 LTS
+### Ubuntu 18.04 LTS
 
 To install dfVFS from the [GIFT Personal Package Archive (PPA)](https://launchpad.net/~gift):
 ```
