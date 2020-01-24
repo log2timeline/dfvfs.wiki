@@ -1,35 +1,8 @@
-# Introduction
-
-The dfVFS source code can be build using [Python distutils](http://docs.python.org/distutils/), which support building a MSI and RPM.
-
-Or directly packaged with different package managers:
-
-* Using Debian package tools (DEB)
-* Using Mac OS X package tools (PKG)
-* Using Python pip
-
 # Dependencies
 
-dfVFS depends on various other projects to provide format support. These currently are:
+dfVFS depends on various other projects to provide support for various image types, volume system and file systems.
 
-* Python 2.7 with built-in zlib, bzip2, tar support.
-* [six](https://pypi.python.org/pypi/six/)
-* [pytsk](https://github.com/py4n6/pytsk), which wraps [The SleuthKit](http://www.sleuthkit.org/sleuthkit/index.php)
-* [pycrypto](https://www.dlitz.net/software/pycrypto/)
-* Various libyal libraries:
-  * [libbde](https://github.com/libyal/libbde)
-  * [libewf](https://github.com/libyal/libewf)
-  * [libfsntfs](https://github.com/libyal/libfsntfs)
-  * [libfvde](https://github.com/libyal/libfvde)
-  * [libfwnt](https://github.com/libyal/libfwnt)
-  * [libqcow](https://github.com/libyal/libqcow)
-  * [libsigscan](https://github.com/libyal/libsigscan)
-  * [libsmdev](https://github.com/libyal/libsmdev)
-  * [libsmraw](https://github.com/libyal/libsmraw)
-  * [libvhdi](https://github.com/libyal/libvhdi)
-  * [libvmdk](https://github.com/libyal/libvmdk)
-  * [libvshadow](https://github.com/libyal/libvshadow)
-  * [libvslvm](https://github.com/libyal/libvslvm)
+An up to date list of dependencies can be found in [dependencies.ini](https://github.com/log2timeline/dfvfs/blob/master/dependencies.ini)
 
 The check dependencies utility scripts provides an easy means to check if all dependencies are available.
 ```
@@ -52,39 +25,6 @@ Checking availability and versions of dfVFS dependencies.
 [OK]		libvmdk (pyvmdk) version: 20140421
 [OK]		libvshadow (pyvshadow) version: 20131209
 ```
-
-Check if the [l2tbinaries](https://github.com/log2timeline/l2tbinaries) project already provide a pre-built version of the dependency. If not try your luck with the build instructions mentioned in the following sections.
-
-## six
-
-See [plaso's build instructions](https://github.com/log2timeline/plaso/wiki) on how to build and install six.
-
-## construct
-
-See [plaso's build instructions](https://github.com/log2timeline/plaso/wiki) on how to build and install construct.
-
-## pytsk and SleuthKit
-
-See: [pytsk: Building](https://github.com/py4n6/pytsk/wiki/Building)
-
-## libyal
-
-The following instructions apply to the following dependencies:
-
-Name | Download URL | Comments | Dependencies
---- | --- | --- | --- 
-libbde | https://github.com/libyal/libbde | [Building](https://github.com/libyal/libbde/wiki/Building) | dokan
-libewf | https://github.com/libyal/libewf | [Building](https://github.com/libyal/libewf/wiki/Building) | dokan, zlib
-libfsntfs | https://github.com/libyal/libfsntfs | [Building](https://github.com/libyal/libfsntfs/wiki/Building) | 
-libfvde | https://github.com/libyal/libfvde | [Building](https://github.com/libyal/libfvde/wiki/Building) | dokan, zlib
-libfwnt | https://github.com/libyal/libfwnt | [Building](https://github.com/libyal/libfwnt/wiki/Building) | 
-libqcow | https://github.com/libyal/libqcow | [Building](https://github.com/libyal/libqcow/wiki/Building) | dokan, zlib
-libsigscan | https://github.com/libyal/libsigscan | [Building](https://github.com/libyal/libsigscan/wiki/Building) |
-libsmdev | https://github.com/libyal/libsmdev | [Building](https://github.com/libyal/libsmdev/wiki/Building) |
-libsmraw | https://github.com/libyal/libsmraw | [Building](https://github.com/libyal/libsmraw/wiki/Building) | dokan
-libvhdi | https://github.com/libyal/libvhdi | [Building](https://github.com/libyal/libvhdi/wiki/Building) | dokan
-libvmdk | https://github.com/libyal/libvmdk | [Building](https://github.com/libyal/libvmdk/wiki/Building) | dokan, zlib
-libvshadow | https://github.com/libyal/libvshadow | [Building](https://github.com/libyal/libvshadow/wiki/Building) | dokan
 
 # Building
 
