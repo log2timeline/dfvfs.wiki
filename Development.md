@@ -1,1 +1,0 @@
-Information and examples of how develop your own scripts with dfVFS has moved to the [dfVFS-snippets](https://github.com/open-source-dfir/dfvfs-snippets/wiki) project.
